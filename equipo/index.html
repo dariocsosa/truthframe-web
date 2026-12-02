@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Equipo — Truth Frame Studio</title>
+<link rel="icon" href="/assets/iconos/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/iconos/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TFS Equipo">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="/tokens.css">
+<style>
+:root{--sup-1:#0E0E0E;--sup-2:#161616;--sup-3:#1F1F1F;--coral:#F24E55;--texto:#EAE8E4;--texto-2:#B5B2AC;--linea:rgba(255,255,255,.13);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;color:var(--texto);font-family:var(--tfs-fuente);-webkit-font-smoothing:antialiased}
+body{min-height:100dvh;padding:env(safe-area-inset-top) 0 calc(40px + env(safe-area-inset-bottom))}
+.wrap{max-width:760px;margin:auto;padding:0 20px}
+header{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:1px solid var(--linea)}
+header img{height:30px;display:block}
+header small{color:var(--texto-2);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+h1{font-size:1.6rem;color:#fff;font-weight:800;margin:28px 0 6px}
+p.sub{color:var(--texto-2);margin-bottom:22px}
+form{background:var(--sup-1);border:1px solid var(--linea);border-radius:14px;padding:22px}
+label{display:block;font-size:.85rem;color:var(--texto-2);margin:0 0 6px}
+input[type=text],input[type=password]{width:100%;background:var(--sup-3);border:1px solid var(--linea);border-radius:10px;color:#fff;font:inherit;font-size:1.05rem;padding:13px 14px;margin-bottom:16px}
+input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+.check{display:flex;gap:10px;align-items:center;font-size:.9rem;color:var(--texto-2);margin-bottom:18px}
+.check input{width:20px;height:20px;accent-color:var(--coral)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--coral);color:#000;border:0;border-radius:999px;font:inherit;font-weight:700;font-size:1rem;padding:13px 22px;cursor:pointer;width:100%}
+.btn[disabled]{opacity:.6}
+.btn-claro{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.28);width:auto;padding:8px 16px;font-size:.85rem;font-weight:600}
+.error{color:#FFB4AB;border:1px solid #B42318;border-radius:10px;padding:10px 12px;margin-bottom:14px;display:none}
+.seccion{margin-top:26px}
+.seccion h2{font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--texto-2);font-weight:600;margin-bottom:10px}
+.item{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--sup-1);border:1px solid var(--linea);border-radius:12px;padding:14px 16px;margin-bottom:10px;color:var(--texto);font:inherit;cursor:pointer}
+.item:active{background:var(--sup-2)}
+.item .ic{flex:0 0 38px;height:38px;border-radius:9px;background:var(--sup-3);display:grid;place-items:center;font-size:.7rem;font-weight:700;color:#fff}
+.item b{display:block;color:#fff;font-weight:600}
+.item span{display:block;font-size:.82rem;color:var(--texto-2);margin-top:2px}
+.item .fl{margin-left:auto;color:var(--coral);font-size:1.2rem}
+.barra{display:flex;justify-content:space-between;align-items:center;margin-top:24px;gap:10px;flex-wrap:wrap}
+.barra p{color:var(--texto-2);font-size:.85rem}
+#cargando{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;place-items:center;z-index:9;text-align:center;color:#fff}
+.giro{width:34px;height:34px;border:3px solid #333;border-top-color:var(--coral);border-radius:50%;animation:g 1s linear infinite;margin:0 auto 12px}
+@keyframes g{to{transform:rotate(360deg)}}
+.oculto{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="/assets/logos/Logo_TFS_white_2.svg" alt="Truth Frame Studio"><small>Equipo</small></header>
+
+  <section id="login">
+    <h1>Espacio del equipo</h1>
+    <p class="sub">Centro de producción, informes y documentos de los proyectos. Acceso solo con usuario.</p>
+    <form id="f" autocomplete="on">
+      <div class="error" id="err" role="alert"></div>
+      <label for="u">Usuario</label>
+      <input id="u" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required>
+      <label for="p">Clave</label>
+      <input id="p" type="password" autocomplete="current-password" required>
+      <label class="check"><input type="checkbox" id="rec" checked> Recordarme en este dispositivo</label>
+      <button class="btn" id="entrar">Entrar</button>
+    </form>
+  </section>
+
+  <section id="panel" class="oculto">
+    <h1>Hola<span id="hola"></span></h1>
+    <p class="sub" id="act"></p>
+    <div id="lista"></div>
+    <div class="barra"><p>Todo va cifrado: sin usuario y clave nadie puede leerlo.</p><button class="btn btn-claro" id="salir">Salir</button></div>
+  </section>
+</div>
+<div id="cargando"><div><div class="giro"></div><p id="cm">Abriendo…</p></div></div>
+<script>
+(() => {
+const $ = s => document.querySelector(s);
+const te = new TextEncoder(), td = new TextDecoder();
+const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const ub64 = u => btoa(String.fromCharCode(...new Uint8Array(u)));
+const ALM = 'tfs-equipo-v1';
+let llaves = {}, nombre = '';
+
+async function huella(n){ const h = await crypto.subtle.digest('SHA-256', te.encode('tfs-equipo:' + n.trim().toLowerCase())); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
+async function abrir(llaveBytes, datos){ const k = await crypto.subtle.importKey('raw', llaveBytes, 'AES-GCM', false, ['decrypt']); return new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM', iv: datos.slice(0,12)}, k, datos.slice(12))); }
+async function sha(s){ const h = await crypto.subtle.digest('SHA-256', s); return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join(''); }
+const bin = async f => new Uint8Array(await (await fetch('c/' + f, {cache:'no-cache'})).arrayBuffer());
+
+async function entrar(u, p){
+  const acc = await (await fetch('acceso.json', {cache:'no-cache'})).json();
+  const r = acc.u[await huella(u)];
+  if(!r) throw 0;
+  const base = await crypto.subtle.importKey('raw', te.encode(p), 'PBKDF2', false, ['deriveBits']);
+  const k = new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2', hash:'SHA-256', salt: b64(r.s), iterations: acc.iter}, base, 256));
+  const out = {};
+  for (const [g, env] of Object.entries(r.g)) out[g] = ub64(await abrir(k, b64(env)));
+  return out;
+}
+
+async function catalogo(){
+  const items = []; let act = '';
+  for (const [g, k] of Object.entries(llaves)){
+    const kb = b64(k);
+    const n = 'cat_' + (await sha(new Uint8Array([...te.encode(g), ...kb]))).slice(0,16) + '.bin';
+    try { const c = JSON.parse(td.decode(await abrir(kb, await bin(n)))); c.items.forEach(i => items.push({...i, g})); if (c.actualizado > act) act = c.actualizado; } catch(e) {}
+  }
+  return {items, act};
+}
+
+function pintar({items, act}){
+  $('#login').classList.add('oculto'); $('#panel').classList.remove('oculto');
+  $('#hola').textContent = nombre ? ', ' + nombre.charAt(0).toUpperCase() + nombre.slice(1) : '';
+  $('#act').textContent = act ? 'Actualizado: ' + act : '';
+  const L = $('#lista'); L.innerHTML = '';
+  const secs = {}; items.forEach(i => (secs[i.seccion] ||= []).push(i));
+  for (const [s, its] of Object.entries(secs)){
+    const d = document.createElement('div'); d.className = 'seccion';
+    const h = document.createElement('h2'); h.textContent = s; d.appendChild(h);
+    its.forEach(i => {
+      const b = document.createElement('button'); b.className = 'item';
+      b.innerHTML = `<span class="ic">${i.tipo === 'pdf' ? 'PDF' : 'WEB'}</span><span><b></b><span></span></span><span class="fl">›</span>`;
+      b.querySelector('b').textContent = i.titulo;
+      b.querySelector('span span').textContent = [i.nota, i.fecha, i.kb > 900 ? (i.kb/1024).toFixed(1) + ' MB' : ''].filter(Boolean).join(' · ');
+      b.onclick = () => verDoc(i);
+      d.appendChild(b);
+    });
+    L.appendChild(d);
+  }
+  if (!items.length) L.innerHTML = '<p class="sub">Aún no hay documentos para tu usuario.</p>';
+}
+
+async function verDoc(i){
+  $('#cm').textContent = 'Abriendo ' + i.titulo + '…'; $('#cargando').style.display = 'grid';
+  try {
+    const datos = await abrir(b64(llaves[i.g]), await bin(i.f));
+    const url = URL.createObjectURL(new Blob([datos], {type: i.tipo === 'pdf' ? 'application/pdf' : 'text/html;charset=utf-8'}));
+    sessionStorage.setItem(ALM + '-s', JSON.stringify({llaves, nombre}));
+    location.href = url;
+  } catch(e) { alert('No se pudo abrir el documento. Revisa la conexión e intenta de nuevo.'); }
+  finally { setTimeout(() => $('#cargando').style.display = 'none', 800); }
+}
+
+$('#f').onsubmit = async ev => {
+  ev.preventDefault(); const e = $('#err'); e.style.display = 'none'; $('#entrar').disabled = true; $('#entrar').textContent = 'Verificando…';
+  try {
+    nombre = $('#u').value.trim(); llaves = await entrar(nombre, $('#p').value);
+    const s = JSON.stringify({llaves, nombre});
+    sessionStorage.setItem(ALM + '-s', s); if ($('#rec').checked) localStorage.setItem(ALM, s);
+    pintar(await catalogo());
+  } catch(x) { e.textContent = 'Usuario o clave incorrectos.'; e.style.display = 'block'; }
+  $('#entrar').disabled = false; $('#entrar').textContent = 'Entrar';
+};
+$('#salir').onclick = () => { localStorage.removeItem(ALM); sessionStorage.removeItem(ALM + '-s'); location.reload(); };
+
+(async () => {
+  const s = sessionStorage.getItem(ALM + '-s') || localStorage.getItem(ALM);
+  if (s) { try { ({llaves, nombre} = JSON.parse(s)); pintar(await catalogo()); } catch(e) {} }
+})();
+})();
+</script>
+</body>
+</html>

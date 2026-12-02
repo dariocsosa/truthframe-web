@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /equipo/
 
 Sitemap: https://truthframestudio.com/sitemap.xml
