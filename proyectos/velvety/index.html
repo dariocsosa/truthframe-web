@@ -33,7 +33,7 @@ html,body{overflow:visible;height:auto}
 }
 /* --- marca TFS --- */
 .s{--bg:#000;--ink:#EAE8E4;--mute:#9A968F;--line:#2A2A2A;--card:#121212;--coral:#F24E55;background:var(--bg);color:var(--ink);font-family:'Inter',Arial,sans-serif;font-size:30px;line-height:1.4;padding:120px 128px 150px;counter-increment:page}
-.s::after{content:counter(page);position:absolute;right:128px;bottom:60px;font-size:22px;color:var(--mute)}
+.s::after{content:counter(page);position:absolute;right:128px;bottom:96px;font-size:22px;color:var(--mute)}
 .nopg::after{content:none}
 .light{--bg:#EAE8E4;--ink:#000;--mute:#55524E;--line:#C9C5BE;--card:#DEDAD3}
 .s h1,.s h2,.s h3{font-weight:800;margin:0;letter-spacing:-1.5px}
@@ -47,7 +47,7 @@ html,body{overflow:visible;height:auto}
 .who{position:absolute;right:128px;bottom:60px;font-size:24px;color:var(--mute);text-align:right}
 .stmt{font-weight:800;font-size:84px;line-height:1.06;margin:0 0 48px!important;width:1550px;letter-spacing:-2px}
 .sub{font-size:38px;line-height:1.35;width:1400px;color:var(--mute)}
-.foot{position:absolute;left:128px;bottom:60px;width:1450px;font-size:22px;line-height:1.25;color:var(--mute)}
+.foot{position:absolute;left:128px;bottom:96px;width:1450px;font-size:22px;line-height:1.25;color:var(--mute)}
 .co{color:var(--coral)}
 .stats{display:flex;gap:56px}
 .stat{flex:1;border-top:4px solid var(--coral);padding-top:26px;animation:rise 600ms both}
@@ -94,6 +94,26 @@ html,body{overflow:visible;height:auto}
 .src{padding:0 0 0 28px;font-size:23px;line-height:1.4}
 .src li{margin:0 0 10px}
 .note{font-size:26px;line-height:1.4;margin-top:36px!important;color:var(--mute);width:1550px}
+
+.vs2 .card{padding:40px}
+.big2{font-weight:800;font-size:64px;line-height:1;letter-spacing:-2px;margin:0 0 14px!important}
+.tm{display:grid;grid-template-columns:520px 80px 1fr;gap:0;align-items:center}
+.tm .src1{background:var(--card);border:2px solid var(--coral);border-radius:18px;padding:44px;height:520px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+.tm .arr{font-size:64px;color:var(--coral);text-align:center}
+.tm .outs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tm .outs .card{padding:28px}
+.tm .outs h3{font-size:30px}
+.chan{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 32px;display:flex;align-items:center;gap:28px;margin-bottom:26px}
+.chan .av{width:84px;height:84px;border-radius:50%;background:#1F1F1F;border:2px solid var(--coral);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:40px;flex:none}
+.chan .nm{font-weight:800;font-size:36px;letter-spacing:-.5px}
+.chan .ds{font-size:24px;color:var(--mute)}
+.lists{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.pl h3{font-size:26px;margin:0 0 6px!important}
+.pl .n{font-size:20px;color:var(--mute);margin:0 0 14px!important}
+.vid{display:flex;gap:12px;align-items:flex-start;margin:0 0 14px}
+.vid i{flex:none;width:72px;height:44px;border-radius:8px;background:linear-gradient(135deg,#1F1F1F,#2B2B2B);border:1px solid var(--line);position:relative}
+.vid i::after{content:"";position:absolute;left:30px;top:14px;border-left:14px solid var(--coral);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.vid span{font-size:21px;line-height:1.25}
 </style></head><body>
 <div class="bar-p" id="bar"></div>
 <div class="nav l" id="prev" aria-label="Anterior"></div><div class="nav r" id="next" aria-label="Siguiente"></div>
@@ -164,6 +184,21 @@ html,body{overflow:visible;height:auto}
 </div>
 <p class="axis"><span>REFERENCIA</span><span>→</span><span>VENTA</span></p>
 </section>
+<section class="s">
+<p class="eyebrow">Calidad antes que cantidad</p>
+<h2>No necesitan millones de suscriptores: necesitan a los compradores correctos</h2>
+<div class="vs vs2">
+<div class="card"><p class="tag">Canal masivo</p><p class="big2" style="color:var(--mute)">Muchas vistas</p><ul>
+<li>Audiencia amplia y dispersa</li>
+<li>Curiosos que miran y siguen de largo</li>
+<li>Mucho alcance, pocas cotizaciones</li></ul></div>
+<div class="card hot"><p class="tag">Canal de nicho</p><p class="big2">Las vistas correctas</p><ul>
+<li>Gerentes de compras de hoteles y restaurantes</li>
+<li>Distribuidores y supermercados</li>
+<li>Familias que comparan antes de comprar</li></ul></div>
+</div>
+<p class="takeaway">Mil vistas de quienes compran papel para un hotel pueden valer más que cien mil vistas de curiosos. <span class="co">Por eso YouTube puede ser su principal embudo de venta.</span></p>
+</section>
 
 <section class="s">
 <p class="eyebrow">Qué hicieron otras marcas</p>
@@ -179,13 +214,40 @@ html,body{overflow:visible;height:auto}
 
 <section class="s">
 <p class="eyebrow">Cómo funciona</p>
-<h2>YouTube como embudo de venta</h2>
+<h2>YouTube, el centro de su embudo de venta</h2>
 <div class="funnel">
 <div class="fl"><b>ATRAER</b><p class="t">Reels, TikTok y Shorts<small>Complementa el trabajo que Velvet ya hace en redes</small></p></div>
 <div class="fl"><b>CONVENCER</b><p class="t">Videos en YouTube<small>Fábrica, pruebas y guías que responden lo que la gente busca</small></p></div>
 <div class="fl"><b>CONVERTIR</b><p class="t">Un paso claro<small>Cotización por WhatsApp y dónde comprar</small></p></div>
 </div>
 <p class="takeaway" style="text-align:center;width:auto">Una jornada de grabación en la planta alimenta todos los medios.</p>
+</section>
+<section class="s">
+<p class="eyebrow">Un video, muchos contenidos</p>
+<h2>Del formato largo sale el contenido para todas las redes</h2>
+<div class="tm">
+<div class="src1"><p class="tag">Una pieza</p><p class="big2">1 video largo</p><p class="txt m">De 10 a 12 minutos en YouTube. Por ejemplo: «Cómo se hace un rollo de papel, de la pulpa al empaque».</p></div>
+<div class="arr">→</div>
+<div class="outs">
+<div class="card"><h3>6 a 8 verticales</h3><p class="txt m">Shorts, Reels y TikTok con los mejores momentos.</p></div>
+<div class="card"><h3>Clips para LinkedIn</h3><p class="txt m">Para compradores de empresas y distribuidores.</p></div>
+<div class="card"><h3>Fotos y carruseles</h3><p class="txt m">Para Instagram, sacados de la misma grabación.</p></div>
+<div class="card"><h3>Historias</h3><p class="txt m">Datos y frases cortas del video.</p></div>
+<div class="card"><h3>Material de ventas</h3><p class="txt m">Clips para que el equipo comercial envíe por WhatsApp.</p></div>
+<div class="card"><h3>Texto para la web</h3><p class="txt m">Preguntas frecuentes y guías a partir de lo explicado.</p></div>
+</div>
+</div>
+<p class="takeaway">Una jornada de grabación alimenta YouTube <span class="co">y</span> todas las redes durante semanas.</p>
+</section>
+<section class="s">
+<p class="eyebrow">Para crecer fuera del país</p>
+<h2>Para vender en otros países, YouTube es la mejor vitrina</h2>
+<div class="cards2">
+<div class="card"><h3>Abierta en todos los países, todo el día</h3><p class="txt m">Un distribuidor en Puerto Rico o en Miami puede recorrer la fábrica sin viajar a Haina.</p></div>
+<div class="card"><h3>Confianza antes de la primera llamada</h3><p class="txt m">El comprador extranjero ve la planta, la capacidad y el proceso antes de pedir una cotización.</p></div>
+<div class="card"><h3>Un video, varios idiomas</h3><p class="txt m">Con subtítulos o versión en inglés, el mismo contenido llega al Caribe y a Estados Unidos.</p></div>
+<div class="card"><h3>Datos de dónde está la demanda</h3><p class="txt m">El canal muestra desde qué países los buscan y los miran. Eso ayuda a decidir dónde vender primero.</p></div>
+</div>
 </section>
 
 <section class="s">
@@ -234,6 +296,14 @@ html,body{overflow:visible;height:auto}
 <div class="card"><p class="num">3</p><h3>Propuesta final</h3><p class="txt m" style="margin-top:12px">Alcance, calendario e inversión, a la medida de Velvety.</p></div>
 </div>
 <p class="takeaway">Hoy, cuando un hotel busca proveedor de papel, <span class="co">¿qué encuentra?</span></p>
+</section>
+
+<section class="s" style="padding-top:96px">
+<p class="eyebrow">Si trabajamos juntos</p>
+<h2 style="margin-bottom:28px">Así se vería su canal</h2>
+<div class="chan"><div class="av">V</div><div><p class="nm">Velvety</p><p class="ds">Fabricantes de papel en República Dominicana · Velvet para el hogar · Natura para empresas</p></div></div>
+<div class="lists"><div class="pl"><h3>La fábrica</h3><p class="n">Cómo se hace</p><div class="vid"><i></i><span>Cómo se hace un rollo de papel, de la pulpa al empaque</span></div><div class="vid"><i></i><span>Un día en la planta de Haina</span></div><div class="vid"><i></i><span>¿Qué es la pulpa 100 % virgen?</span></div><div class="vid"><i></i><span>Las pruebas de calidad que pasa cada rollo</span></div></div><div class="pl"><h3>Pruebas</h3><p class="n">Demostraciones honestas</p><div class="vid"><i></i><span>¿Cuánto rinde de verdad un rollo jumbo?</span></div><div class="vid"><i></i><span>Prueba de absorción frente al papel convencional</span></div><div class="vid"><i></i><span>¿Se deshace en el agua? La prueba de la tubería</span></div><div class="vid"><i></i><span>Prueba a ciegas con público</span></div></div><div class="pl"><h3>Natura para empresas</h3><p class="n">Para quien compra en volumen</p><div class="vid"><i></i><span>Cómo elegir el papel para un hotel</span></div><div class="vid"><i></i><span>Dispensadores: el error caro</span></div><div class="vid"><i></i><span>Cuánto papel gasta un restaurante al mes</span></div><div class="vid"><i></i><span>Qué es la tecnología TAD</span></div></div><div class="pl"><h3>Velvet en casa</h3><p class="n">Para las familias</p><div class="vid"><i></i><span>Velvet Baby: la mochila lista</span></div><div class="vid"><i></i><span>Servilletas y comida dominicana</span></div><div class="vid"><i></i><span>¿Cuánto papel necesita tu casa al mes?</span></div><div class="vid"><i></i><span>Preguntas frecuentes</span></div></div><div class="pl"><h3>Para distribuidores</h3><p class="n">Caribe y Estados Unidos</p><div class="vid"><i></i><span>Cómo ser distribuidor de Velvety</span></div><div class="vid"><i></i><span>Recorrido por la fábrica (con subtítulos en inglés)</span></div><div class="vid"><i></i><span>Del pedido a la entrega: cómo exportamos</span></div><div class="vid"><i></i><span>Shorts: los mejores momentos de cada video</span></div></div></div>
+<p class="foot">Títulos de partida: se ajustan con Velvety y con los datos del canal. Las comparaciones se hacen contra el papel convencional.</p>
 </section>
 
 <section class="s nopg" style="padding-top:330px">
