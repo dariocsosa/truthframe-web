@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Velvety · Truth Frame Studio</title>
+<link rel="icon" href="/assets/iconos/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 800;font-display:swap;src:url(/assets/fuentes/inter-latin.woff2) format("woff2")}
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;counter-reset:page}
+#stage section{position:absolute;left:0;top:0;width:1920px;height:1080px;box-sizing:border-box;overflow:hidden;visibility:hidden;opacity:0;transition:opacity .35s ease}
+#stage section.on{visibility:visible;opacity:1}
+#stage p,#stage ul,#stage ol,#stage table{margin:0}
+.bar-p{position:fixed;left:0;top:0;height:5px;background:#F24E55;width:0;transition:width .3s;z-index:6}
+.hint{position:fixed;right:18px;bottom:14px;font:13px/1 Inter,Arial,sans-serif;color:#6f6c68;letter-spacing:.5px;z-index:6}
+.nav{position:fixed;top:0;bottom:0;width:12%;cursor:pointer;z-index:5;-webkit-tap-highlight-color:transparent}
+.nav.l{left:0}.nav.r{right:0}
+@media print{
+@page{size:1920px 1080px;margin:0}
+html,body{overflow:visible;height:auto}
+#stage{position:static;transform:none!important;height:auto}
+#stage section{position:relative;visibility:visible;opacity:1;break-after:page;page-break-after:always}
+.bar-p,.hint,.nav{display:none}
+}
+/* --- marca TFS --- */
+.s{--bg:#000;--ink:#EAE8E4;--mute:#9A968F;--line:#2A2A2A;--card:#121212;--coral:#F24E55;background:var(--bg);color:var(--ink);font-family:'Inter',Arial,sans-serif;font-size:30px;line-height:1.4;padding:120px 128px 150px;counter-increment:page}
+.s::after{content:counter(page);position:absolute;right:128px;bottom:60px;font-size:22px;color:var(--mute)}
+.nopg::after{content:none}
+.light{--bg:#EAE8E4;--ink:#000;--mute:#55524E;--line:#C9C5BE;--card:#DEDAD3}
+.s h1,.s h2,.s h3{font-weight:800;margin:0;letter-spacing:-1.5px}
+.s h2{font-size:60px;line-height:1.08;margin:0 0 52px;max-width:1550px}
+.s h3{font-size:36px;line-height:1.15;letter-spacing:-.5px}
+.eyebrow{font-weight:700;font-size:22px;letter-spacing:5px;color:#B5B2AC;margin:0 0 26px!important;text-transform:uppercase}
+.bar{width:120px;height:10px;background:var(--coral);margin:0 0 40px}
+.cov{font-size:104px;line-height:1.02;margin:0 0 44px!important;width:1500px}
+.lead{font-size:36px;line-height:1.35;width:1350px;color:var(--mute)}
+.brand{position:absolute;left:128px;bottom:60px;font-weight:700;font-size:22px;letter-spacing:5px}
+.who{position:absolute;right:128px;bottom:60px;font-size:24px;color:var(--mute);text-align:right}
+.stmt{font-weight:800;font-size:84px;line-height:1.06;margin:0 0 48px!important;width:1550px;letter-spacing:-2px}
+.sub{font-size:38px;line-height:1.35;width:1400px;color:var(--mute)}
+.foot{position:absolute;left:128px;bottom:60px;width:1450px;font-size:22px;line-height:1.25;color:var(--mute)}
+.co{color:var(--coral)}
+.stats{display:flex;gap:56px}
+.stat{flex:1;border-top:4px solid var(--coral);padding-top:26px;animation:rise 600ms both}
+.stat:nth-child(2){animation-delay:150ms}.stat:nth-child(3){animation-delay:300ms}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.big{font-weight:800;font-size:150px;line-height:1;color:var(--coral);letter-spacing:-5px}
+.lab{font-size:29px;line-height:1.4;margin-top:18px!important}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:36px}
+.card h3{margin:0 0 14px}
+.tag{font-size:22px;letter-spacing:3px;font-weight:700;color:#B5B2AC;margin:0 0 14px!important;text-transform:uppercase}
+.txt{font-size:28px;line-height:1.38;color:var(--ink)}
+.txt.m{color:var(--mute)}
+.card ul{padding:0 0 0 28px;font-size:28px;line-height:1.4}
+.card li{margin:0 0 8px}
+.takeaway{font-size:36px;line-height:1.3;margin-top:52px!important;width:1550px;font-weight:600}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.vs .card{padding:44px}
+.vs .hot{border:2px solid var(--coral)}
+.vs ul{list-style:none;padding:0}
+.vs li{padding:14px 0;border-bottom:1px solid var(--line);font-size:30px}
+.vs li:last-child{border-bottom:0}
+.ladder{display:flex;align-items:flex-end;gap:28px;height:600px}
+.rung{flex:1;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px;box-sizing:border-box;display:flex;flex-direction:column}
+.rung:nth-child(1){height:68%}.rung:nth-child(2){height:84%}.rung:nth-child(3){height:100%;border:2px solid var(--coral)}
+.rung .q{font-size:32px;font-weight:700;line-height:1.2;margin:0 0 18px!important}
+.rung .who2{margin-top:auto!important;font-size:24px;color:var(--mute)}
+.axis{display:flex;justify-content:space-between;margin-top:22px!important;font-size:22px;letter-spacing:4px;font-weight:700;color:var(--mute)}
+.axis span:last-child{color:var(--ink)}
+.funnel{display:flex;flex-direction:column;gap:20px;align-items:center}
+.fl{box-sizing:border-box;border-radius:16px;padding:28px 40px;display:flex;align-items:center;gap:36px;background:var(--card);border:1px solid var(--line)}
+.fl:nth-child(1){width:100%}.fl:nth-child(2){width:84%;border:2px solid var(--coral)}.fl:nth-child(3){width:68%}
+.fl b{font-size:26px;letter-spacing:5px;color:#B5B2AC;width:230px;flex:none}
+.fl .t{font-size:30px;line-height:1.3}
+.fl .t small{display:block;font-size:24px;color:var(--mute)}
+.tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:27px}
+.tbl th{text-align:left;padding:16px;border-bottom:3px solid var(--coral);font-weight:700}
+.tbl td{padding:18px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr.rec td{background:var(--card)}
+.pill{display:inline-block;background:var(--coral);color:#000;font-size:20px;font-weight:700;padding:3px 14px;border-radius:999px;margin-left:10px;vertical-align:middle}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.num{font-weight:800;font-size:64px;line-height:1;color:var(--coral);margin:0 0 16px!important}
+.src{padding:0 0 0 28px;font-size:23px;line-height:1.4}
+.src li{margin:0 0 10px}
+.note{font-size:26px;line-height:1.4;margin-top:36px!important;color:var(--mute);width:1550px}
+</style></head><body>
+<div class="bar-p" id="bar"></div>
+<div class="nav l" id="prev" aria-label="Anterior"></div><div class="nav r" id="next" aria-label="Siguiente"></div>
+<main id="stage">
+
+<section class="s nopg" style="padding-top:250px">
+<div class="bar"></div>
+<p class="eyebrow">Propuesta para Velvety · Diciembre 2026</p>
+<h1 class="cov">De fabricar calidad a ser la marca que eligen</h1>
+<p class="lead">YouTube como herramienta técnica y comercial: del cómo se hace a la cotización.</p>
+<p class="brand">TRUTH FRAME STUDIO</p>
+<p class="who">Diana Cardona · Andrés Figueroa</p>
+</section>
+
+<section class="s" style="padding-top:260px">
+<p class="eyebrow">Punto de partida</p>
+<p class="stmt">El papel se parece mucho de una marca a otra.</p>
+<p class="sub">Cuando el cliente no ve la diferencia, decide por precio o por la marca de la tienda. <span style="color:var(--ink)">La calidad que no se ve no se elige.</span></p>
+</section>
+
+<section class="s">
+<p class="eyebrow">Lo que Velvety ya tiene</p>
+<h2>Una base fuerte que hoy casi no se ve en video</h2>
+<div class="cards2">
+<div class="card"><h3>Fábrica propia</h3><p class="txt m">Producción en Haina desde 2017, con una capacidad en la que otras marcas confían.</p></div>
+<div class="card"><h3>Diferenciadores reales</h3><p class="txt m">Pulpa 100 % virgen, rollos más grandes que el convencional, tecnologías TAD y NESTED.</p></div>
+<div class="card"><h3>Una marca con voz</h3><p class="txt m">Velvet tiene identidad y humor propios en Instagram.</p></div>
+<div class="card"><h3>Dos marcas, dos públicos</h3><p class="txt m">Velvet para el hogar. Natura para hoteles, restaurantes, oficinas e industria.</p></div>
+</div>
+<p class="foot">Fuente: velvety.do e Instagram @velvetcaribe (noviembre de 2026).</p>
+</section>
+
+<section class="s">
+<p class="eyebrow">Dos formas de mirar</p>
+<h2>En redes, la gente pasa. En YouTube, la gente decide.</h2>
+<div class="vs">
+<div class="card"><p class="tag">Instagram · TikTok</p><ul>
+<li>Scroll infinito: el video se cruza</li>
+<li>Segundos de atención</li>
+<li>La persona no está buscando nada</li>
+<li>Sirve para que la recuerden</li></ul></div>
+<div class="card hot"><p class="tag">YouTube</p><ul>
+<li>La persona llega <b>buscando</b> una respuesta</li>
+<li>Se queda minutos, no segundos</li>
+<li>Compara, aprende y <b>decide</b></li>
+<li>El video sigue respondiendo meses después</li></ul></div>
+</div>
+</section>
+
+<section class="s">
+<p class="eyebrow">Antes de comprar, la gente mira video</p>
+<h2>El comprador ya está en YouTube</h2>
+<div class="stats">
+<div class="stat"><p class="big">40 %</p><p class="lab">de los usuarios de YouTube lo usa para informarse sobre un producto antes de comprarlo</p></div>
+<div class="stat"><p class="big">65 %</p><p class="lab">de los compradores entre empresas dice que YouTube influyó en una compra reciente</p></div>
+<div class="stat"><p class="big">7.5 M</p><p class="lab">de usuarios de YouTube en República Dominicana</p></div>
+</div>
+<p class="foot">Fuentes: Think with Google (40 %); Gartner citado por Think with Google (65 %, B2B); DataReportal, Digital 2026: Dominican Republic (alcance publicitario a finales de 2025). Estudios de distintos años y países.</p>
+</section>
+
+<section class="s">
+<p class="eyebrow">Lo que hace único a YouTube</p>
+<h2>Funciona igual de bien en lo técnico y en lo comercial</h2>
+<div class="ladder">
+<div class="rung"><p class="tag">Técnico</p><p class="q">«Cómo se hace un rollo de papel, de la pulpa al empaque»</p><p class="txt m">Convierte a Velvety en referencia: la gente busca especialistas.</p><p class="who2">Lo ve: ingenieros, estudiantes, curiosos</p></div>
+<div class="rung"><p class="tag">Prueba</p><p class="q">«¿Cuánto rinde de verdad un rollo jumbo?»</p><p class="txt m">Demostración honesta en cámara. Ya no informamos: comparamos.</p><p class="who2">Lo ve: familias y distribuidores</p></div>
+<div class="rung"><p class="tag">Comercial</p><p class="q">«Cómo elegir el papel para un hotel o un restaurante»</p><p class="txt m">Termina con un paso claro: cotizar por WhatsApp.</p><p class="who2">Lo ve: el gerente de compras</p></div>
+</div>
+<p class="axis"><span>REFERENCIA</span><span>→</span><span>VENTA</span></p>
+</section>
+
+<section class="s">
+<p class="eyebrow">Qué hicieron otras marcas</p>
+<h2>Demostrar vende, y mostrar la capacidad da confianza</h2>
+<div class="cards">
+<div class="card"><p class="tag">Licuadoras · EE. UU.</p><h3>Blendtec</h3><p class="txt m">«Will It Blend?» llevó el producto a la prueba en cámara. Millones de vistas en días.</p></div>
+<div class="card"><p class="tag">Cuchillas · EE. UU.</p><h3>Dollar Shave Club</h3><p class="txt m">Un video de unos USD 4,500 y un paso siguiente claro: cerca de 12,000 pedidos en 48 horas.</p></div>
+<div class="card"><p class="tag">Higiene profesional</p><h3>Tork (Essity)</h3><p class="txt m">Le vende a empresas mostrando el impacto en su negocio, no solo el papel.</p></div>
+</div>
+<p class="takeaway">Son marcas de otra escala: lo que se copia es el método. <span class="co">Prueba visible + paso siguiente claro.</span></p>
+<p class="foot">Fuentes: Social Media Today, Marketing Profs, NBC News, Built In, Ads of the World. Cifras reportadas por las empresas o la prensa; varían según la fuente.</p>
+</section>
+
+<section class="s">
+<p class="eyebrow">Cómo funciona</p>
+<h2>YouTube como embudo de venta</h2>
+<div class="funnel">
+<div class="fl"><b>ATRAER</b><p class="t">Reels, TikTok y Shorts<small>Complementa el trabajo que Velvet ya hace en redes</small></p></div>
+<div class="fl"><b>CONVENCER</b><p class="t">Videos en YouTube<small>Fábrica, pruebas y guías que responden lo que la gente busca</small></p></div>
+<div class="fl"><b>CONVERTIR</b><p class="t">Un paso claro<small>Cotización por WhatsApp y dónde comprar</small></p></div>
+</div>
+<p class="takeaway" style="text-align:center;width:auto">Una jornada de grabación en la planta alimenta todos los medios.</p>
+</section>
+
+<section class="s">
+<p class="eyebrow">Los primeros 90 días</p>
+<h2>Un mismo canal para el hogar, el distribuidor y la empresa</h2>
+<div class="cards">
+<div class="card"><p class="tag">Mes 1 · La fábrica y la prueba</p>
+<ul><li>Presentación del canal</li><li>Cómo se hace un rollo jumbo</li><li>Prueba de absorción</li><li>¿Cuánto rinde un rollo jumbo?</li></ul></div>
+<div class="card"><p class="tag">Mes 2 · Natura y empresas</p>
+<ul><li>Qué es la tecnología TAD</li><li>Cómo elegir papel para un hotel</li><li>Dispensadores: el error caro</li><li>Guía para distribuidores</li></ul></div>
+<div class="card"><p class="tag">Mes 3 · Hogar</p>
+<ul><li>Velvet Baby: la mochila</li><li>Servilletas y comida dominicana</li><li>Preguntas frecuentes</li><li>Prueba a ciegas con público</li></ul></div>
+</div>
+<p class="note">Cada mes: 4 videos principales y 8 verticales. Los títulos son de partida y se ajustan con los datos del canal. Las comparaciones se hacen contra el papel convencional.</p>
+</section>
+
+<section class="s">
+<p class="eyebrow">Cómo trabajamos</p>
+<h2>Lo que prometemos y lo que no</h2>
+<div class="cards2">
+<div class="card"><p class="tag">No prometemos</p><ul style="color:var(--mute)"><li>Una cifra de vistas, suscriptores o ventas</li><li>Que un video se vuelva viral</li><li>Resultados sin la constancia de una serie</li></ul></div>
+<div class="card" style="border:2px solid var(--coral)"><p class="tag">Sí nos comprometemos a</p><ul><li>Producir con calidad profesional</li><li>Verificar con Velvety cada dato técnico</li><li>Respetar la confidencialidad de las marcas que fabrican</li><li>Entregar una lectura de resultados cada mes</li></ul></div>
+</div>
+<p class="note">Más de 20 años produciendo video. Las metas se acuerdan al cierre del primer mes, con datos reales.</p>
+</section>
+
+<section class="s">
+<p class="eyebrow">Próximos pasos</p>
+<h2>Cómo seguimos</h2>
+<div class="steps">
+<div class="card"><p class="num">1</p><h3>Conversación de viabilidad</h3><p class="txt m" style="margin-top:12px">30 minutos, sin costo: objetivos, públicos y qué se puede mostrar de la fábrica.</p></div>
+<div class="card"><p class="num">2</p><h3>Ajuste de la estrategia</h3><p class="txt m" style="margin-top:12px">Elegimos juntos la ruta y los servicios que correspondan.</p></div>
+<div class="card"><p class="num">3</p><h3>Propuesta final</h3><p class="txt m" style="margin-top:12px">Alcance, calendario e inversión, a la medida de Velvety.</p></div>
+</div>
+<p class="takeaway">Hoy, cuando un hotel busca proveedor de papel, <span class="co">¿qué encuentra?</span></p>
+</section>
+
+<section class="s nopg" style="padding-top:330px">
+<div class="bar"></div>
+<p class="stmt">Velvety ya fabrica la calidad.<br><span class="co">Falta que el cliente la vea.</span></p>
+<p class="brand">TRUTH FRAME STUDIO · truthframestudio.com</p>
+<p class="who">Diana Cardona · Andrés Figueroa</p>
+</section>
+
+
+
+<section class="s">
+<p class="eyebrow">Anexo</p>
+<h2>Fuentes y notas</h2>
+<ul class="src">
+<li>Audiencia en RD: DataReportal, Digital 2026: Dominican Republic (YouTube 7.5 M, finales de 2025; alcance publicitario, no personas únicas).</li>
+<li>Compra y video: Think with Google (40 %) y Gartner citado por Think with Google (65 %, B2B). Estudios de distintos años y países.</li>
+<li>Blendtec y Dollar Shave Club: Social Media Today, Marketing Profs, NBC News y Built In. Cifras reportadas por las empresas o la prensa.</li>
+<li>Tork: Ads of the World y Cleanzine.</li>
+<li>Velvety: velvety.do e Instagram @velvetcaribe, noviembre de 2026.</li>
+</ul>
+<p class="note">Las cifras de terceros se citan con su fuente. Donde una cifra fue reportada por la propia empresa o varía entre fuentes, se indica.</p>
+</section>
+
+</main>
+<div class="hint">← → para avanzar · F pantalla completa</div>
+<script>
+(function(){
+var stage=document.getElementById('stage'),secs=[].slice.call(stage.querySelectorAll('section')),bar=document.getElementById('bar'),i=0;
+function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='scale('+s+')';stage.style.left=(innerWidth-1920*s)/2+'px';stage.style.top=(innerHeight-1080*s)/2+'px';}
+function go(n){i=Math.max(0,Math.min(secs.length-1,n));secs.forEach(function(e,k){e.classList.toggle('on',k===i)});
+var st=secs[i].querySelectorAll('.stat');st.forEach(function(e){e.style.animation='none';void e.offsetWidth;e.style.animation='';});
+bar.style.width=((i+1)/secs.length*100)+'%';try{history.replaceState(null,'','#'+(i+1))}catch(e){}}
+document.getElementById('next').onclick=function(){go(i+1)};document.getElementById('prev').onclick=function(){go(i-1)};
+document.addEventListener('keydown',function(e){var k=e.key;
+if(k==='ArrowRight'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();go(i+1)}
+else if(k==='ArrowLeft'||k==='PageUp'||k==='Backspace'){e.preventDefault();go(i-1)}
+else if(k==='Home')go(0);else if(k==='End')go(secs.length-1);
+else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}});
+var x0=null;document.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(d<0?i+1:i-1);x0=null});
+addEventListener('resize',fit);fit();
+var h=parseInt((location.hash||'').slice(1),10);go(isNaN(h)?0:h-1);
+})();
+</script></body></html>
