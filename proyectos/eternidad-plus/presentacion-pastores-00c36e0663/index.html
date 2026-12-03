@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Eternidad+ diversificado · Presentación a los pastores de IBSJ</title>
+<link rel="icon" href="/assets/iconos/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400..700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+<style>
+:root{--dark:#22292F;--light:#F7F8F6;--pale:#EAF5FB;--blue:#54C4F8;--ink:#17699B;--body:#465058;--body-dark:#C9D4DB;--muted:#626C74;--muted-dark:#93A1AB;--line:#D5DCE1}
+body{font-family:'Nunito Sans',Arial,sans-serif}
+section{counter-increment:page;padding:128px 128px 160px;background:var(--light);color:var(--body);display:flex;flex-direction:column;box-sizing:border-box;font-family:'Nunito Sans',Arial,sans-serif}
+section.dark{background:var(--dark);color:var(--body-dark)}
+section.pale{background:var(--pale)}
+section.accent{background:var(--blue);color:var(--dark)}
+h1{font-family:'EB Garamond',Georgia,serif;font-size:104px;font-weight:600;line-height:1.05;color:var(--dark)}
+h2{font-family:'EB Garamond',Georgia,serif;font-size:64px;font-weight:600;line-height:1.1;color:var(--dark);margin-bottom:48px}
+h3{font-family:'Nunito Sans',Arial,sans-serif;font-size:32px;font-weight:800;line-height:1.25;color:var(--dark)}
+p{font-size:30px;line-height:1.4}
+section.dark h1,section.dark h2,section.dark h3{color:var(--light)}
+.eyebrow{font-size:24px;font-weight:800;letter-spacing:3px;text-transform:uppercase;color:var(--ink);margin-bottom:20px}
+section.dark .eyebrow{color:var(--blue)}
+.lead{font-size:36px;line-height:1.4;color:var(--body)}
+section.dark .lead{color:var(--body-dark)}
+.small{font-size:24px;line-height:1.4}
+.foot{position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;line-height:1.3;color:var(--muted)}
+section.dark .foot{color:var(--muted-dark)}
+.verse{font-family:'EB Garamond',Georgia,serif;font-style:italic;font-size:40px;line-height:1.35;color:var(--dark)}
+section.dark .verse{color:var(--light)}
+.ref{font-size:24px;font-weight:700;color:var(--ink);margin-top:12px}
+section.dark .ref{color:var(--blue)}
+.row{display:flex;gap:40px}
+.col{display:flex;flex-direction:column;flex:1}
+.card{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:36px;display:flex;flex-direction:column;gap:14px}
+section.pale .card{border-color:#CBE3F1}
+section.dark .card{background:#2C353C;border-color:#3A454D}
+.card .tag{font-size:24px;font-weight:800;color:var(--ink);letter-spacing:1px}
+section.dark .card .tag{color:var(--blue)}
+.card .txt{font-size:26px;line-height:1.4}
+.big{font-family:'EB Garamond',Georgia,serif;font-size:96px;font-weight:600;line-height:1;color:var(--dark)}
+section.dark .big{color:var(--blue)}
+.big-label{font-size:26px;line-height:1.35;color:var(--body);margin-top:12px}
+section.dark .big-label{color:var(--body-dark)}
+.rule{border-top:4px solid var(--blue);width:96px;margin-bottom:28px}
+.data table{font-size:26px;color:var(--body)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.rise{animation:rise 600ms ease-out both;animation-delay:calc(var(--i,0) * 120ms)}
+.stat{display:flex;flex-direction:column;border-top:4px solid var(--blue);padding-top:28px}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:48px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.statement{font-family:'EB Garamond',Georgia,serif;font-size:80px;font-weight:600;line-height:1.1;color:var(--dark)}
+.num{font-family:'EB Garamond',Georgia,serif;font-size:56px;font-weight:600;line-height:1;color:var(--ink)}
+section.dark .num{color:var(--blue)}
+.list{font-size:28px;line-height:1.45;padding-left:36px;display:flex;flex-direction:column;gap:12px}
+.hbar-row{display:grid;grid-template-columns:220px 1fr 300px;align-items:center;gap:28px}
+.hbar-track{height:44px;background:#E3E9ED;border-radius:8px;overflow:hidden;display:flex}
+.hbar-fill{height:44px;background:var(--ink);border-radius:8px}
+.hbar-name{font-size:30px;font-weight:700;color:var(--dark)}
+.hbar-val{font-size:28px;color:var(--body)}
+.vbar-wrap{display:flex;align-items:flex-end;gap:56px;height:520px;border-bottom:2px solid var(--line)}
+.vbar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:200px}
+.vbar-fill{width:200px;background:var(--ink);border-radius:10px 10px 0 0}
+.vbar-val{font-family:'EB Garamond',Georgia,serif;font-size:52px;font-weight:600;color:var(--dark);margin-bottom:12px}
+.vbar-lab{font-size:26px;color:var(--body);text-align:center;width:200px}
+.panel{display:flex;flex-direction:column;gap:18px;flex:1}
+.mini-row{display:grid;grid-template-columns:190px 1fr 110px;align-items:center;gap:18px}
+.mini-lab{font-size:24px;color:var(--body)}
+.mini-track{height:28px;background:#E3E9ED;border-radius:6px;display:flex}
+.mini-fill{height:28px;background:var(--ink);border-radius:6px}
+.mini-val{font-size:24px;font-weight:700;color:var(--dark);text-align:right}
+.take{font-size:26px;line-height:1.35;color:var(--dark);font-weight:700;border-left:4px solid var(--blue);padding-left:20px}
+.kw-row{display:grid;grid-template-columns:320px 1fr 210px;align-items:center;gap:20px}
+.kw-lab{font-size:26px;color:var(--dark);font-weight:600}
+.kw-track{height:24px;display:flex}
+.kw-fill{height:24px;background:var(--ink);border-radius:4px}
+.kw-val{font-size:26px;font-weight:800;color:var(--dark);text-align:right}
+.seg{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:10px;border-top:8px solid var(--blue)}
+.seg .k{font-size:22px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink);margin-top:10px}
+.seg .t{font-size:24px;line-height:1.38;color:var(--body)}
+.pill{font-size:22px;font-weight:800;padding:6px 16px;border-radius:999px;background:var(--pale);color:var(--ink);align-self:flex-start}
+.pill.on{background:var(--blue);color:var(--dark)}
+.chan{background:#FFFFFF;border:1px solid var(--line);border-radius:16px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.chan .t{font-size:25px;line-height:1.4;color:var(--body)}
+.umbrella{background:var(--dark);color:var(--light);border-radius:16px;padding:28px 36px;font-size:30px;font-weight:700;text-align:center}
+.crit{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start}
+.crit .n{font-family:'EB Garamond',Georgia,serif;font-size:40px;font-weight:600;color:var(--ink);line-height:1}
+.crit .t{font-size:25px;line-height:1.38;color:var(--body)}
+.step{display:flex;flex-direction:column;gap:8px;border-left:4px solid var(--blue);padding-left:22px}
+.step .t{font-size:25px;line-height:1.38;color:var(--body-dark)}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:28px}
+.tl-item{display:flex;flex-direction:column;gap:12px;border-top:6px solid var(--line);padding-top:24px}
+.tl-item.now{border-top-color:var(--blue)}
+.tl-date{font-size:24px;font-weight:800;letter-spacing:1px;color:var(--ink);text-transform:uppercase}
+.tl-item .t{font-size:25px;line-height:1.38;color:var(--body)}
+
+html,body{margin:0;height:100%;background:#15191D;overflow:hidden}
+*{box-sizing:border-box;margin:0}
+#stage{position:absolute;inset:0 0 64px 0;display:flex;align-items:center;justify-content:center}
+#deck{width:1920px;height:1080px;position:relative;transform-origin:center center;flex:none;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+#deck>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden}
+#deck>section.off{display:none}
+ul.list{margin:0}
+table{border-collapse:collapse;width:100%}
+th,td{padding:.35em .6em;border-bottom:1px solid #D5DCE1;vertical-align:top}
+th{font-weight:800;color:#22292F;border-bottom:2px solid #22292F}
+#bar{position:absolute;left:0;right:0;bottom:0;height:64px;display:flex;align-items:center;justify-content:center;gap:14px;font:600 15px 'Nunito Sans',system-ui,sans-serif;color:#C9D4DB}
+#bar button{background:#2C353C;color:#F7F8F6;border:1px solid #3A454D;border-radius:999px;padding:8px 18px;font:inherit;cursor:pointer}
+#bar button:hover{background:#54C4F8;color:#22292F}
+#count{min-width:70px;text-align:center}
+#notes{position:absolute;left:50%;bottom:72px;transform:translateX(-50%);width:min(900px,92vw);background:#F7F8F6;color:#22292F;border-radius:12px;padding:16px 20px;font:15px/1.5 'Nunito Sans',system-ui,sans-serif;box-shadow:0 8px 28px rgba(0,0,0,.4);display:none}
+#notes.on{display:block}
+</style></head><body>
+<div id="stage"><div id="deck">
+<section data-note="Agradecer el tiempo de los pastores. Presentar el propósito: explicar por qué Eternidad+ se está diversificando en varios canales, con datos de la audiencia, y pedir su guía y supervisión. Duración sugerida: 30–35 minutos y tiempo para preguntas." id="cover" class="dark" style="justify-content:space-between">
+<svg aria-label="" width="760" height="760" viewBox="0 0 100 100" style="position:absolute;left:1160px;top:160px;opacity:0.10"><path d="M38 6h24a4 4 0 0 1 4 4v24h24a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H66v24a4 4 0 0 1-4 4H38a4 4 0 0 1-4-4V66H10a4 4 0 0 1-4-4V38a4 4 0 0 1 4-4h24V10a4 4 0 0 1 4-4z" fill="#54C4F8"/></svg>
+<img src="logo-eplus.png" alt="Logotipo de Eternidad+" style="width:420px;height:80px;object-fit:contain;align-self:flex-start">
+<div style="display:flex;flex-direction:column;width:1250px">
+<p class="eyebrow rise">Presentación al cuerpo pastoral de IBSJ</p>
+<h1 class="rise" style="--i:1">Eternidad+ diversificado</h1>
+<p class="lead rise" style="--i:2;margin-top:32px">Una plataforma propia para responder bíblicamente a las necesidades de esta generación</p>
+</div>
+<p class="small" style="color:var(--muted-dark)">Ministerio Eternidad+ · Diciembre de 2026</p>
+
+</section>
+
+<section data-note="La diversificación no cambia nada doctrinal: es una decisión de comunicación. Por eso necesitamos que los pastores la entiendan, la corrijan si hace falta y la guíen." id="proposito">
+<p class="eyebrow">Por qué estamos aquí</p>
+<h2>Venimos a explicar un proyecto y a pedir su guía</h2>
+<div class="grid3" style="flex:1;align-items:start">
+<div class="card rise" style="--i:1"><p class="num">1</p><h3>Entender la plataforma</h3><p class="txt">Cómo ha crecido YouTube y qué significa que la iglesia tenga un canal propio con 120.000 suscriptores.</p></div>
+<div class="card rise" style="--i:2"><p class="num">2</p><h3>Conocer a quiénes servimos</h3><p class="txt">Qué vive, busca y necesita la audiencia cristiana de Latinoamérica, con datos y fuentes verificables.</p></div>
+<div class="card rise" style="--i:3"><p class="num">3</p><h3>Discernir la propuesta</h3><p class="txt">Por qué proponemos varios canales y cómo todo el contenido seguirá bajo la supervisión del cuerpo pastoral.</p></div>
+</div>
+<p class="lead" style="margin-top:40px">Al final, presentamos <b>cuatro peticiones concretas</b> para los pastores.</p>
+
+</section>
+
+<section data-note="Este es el filtro de toda la presentación. Los datos de mercado sirven para saber a quién le hablamos y qué pregunta; nunca para decidir qué decimos. Citas: Reina-Valera 1960." id="principio" class="accent" style="justify-content:space-between">
+<p class="eyebrow" style="color:var(--dark)">El principio que gobierna el proyecto</p>
+<p class="statement rise" style="width:1560px">La audiencia nos muestra qué preguntas hace. Solo la Escritura define las respuestas.</p>
+<div class="grid2 rise" style="--i:2">
+<div class="col" style="gap:12px">
+<h3>Lo que sí hacemos</h3>
+<p style="font-size:28px;color:var(--dark)">Escuchar las preguntas y dolores reales; elegir el lenguaje, el formato y el canal adecuados para cada audiencia.</p>
+<p class="small" style="color:var(--dark)"><i>«A todos me he hecho de todo, para que de todos modos salve a algunos».</i> 1 Co 9:22</p>
+</div>
+<div class="col" style="gap:12px">
+<h3>Lo que nunca hacemos</h3>
+<p style="font-size:28px;color:var(--dark)">Ajustar el mensaje a lo que la gente quiere oír, ni dejar que las métricas decidan qué se enseña.</p>
+<p class="small" style="color:var(--dark)"><i>«Teniendo comezón de oír, se amontonarán maestros…»</i> 2 Ti 4:3</p>
+</div>
+</div>
+
+</section>
+
+<section data-note="El punto: la gente ya no solo «pasa» por YouTube; ve enseñanza larga en la sala de su casa. Es el lugar donde hoy se forma la mente de las familias." id="youtube-mundo">
+<p class="eyebrow">YouTube hoy</p>
+<h2>YouTube dejó de ser una red social: hoy es la pantalla principal</h2>
+<div class="grid4" style="flex:1;align-items:start;margin-top:16px">
+<div class="stat rise" style="--i:1"><p class="big" style="font-size:80px">2.600 M</p><p class="big-label">personas lo usan cada mes en el mundo</p></div>
+<div class="stat rise" style="--i:2"><p class="big" style="font-size:80px">200.000 M</p><p class="big-label">vistas diarias de Shorts, casi el triple que un año antes</p></div>
+<div class="stat rise" style="--i:3"><p class="big" style="font-size:80px">1.000 M</p><p class="big-label">de horas al día se ven en televisores, no solo en el celular</p></div>
+<div class="stat rise" style="--i:4"><p class="big" style="font-size:80px">13,4&#160;%</p><p class="big-label">de todo el tiempo de TV en EE. UU.: n.º 1 por encima de Disney y Netflix</p></div>
+</div>
+<p class="lead">Además, más de <b>1.000 millones</b> de personas ven pódcast en YouTube cada mes: el formato de enseñanza larga tiene audiencia.</p>
+<p class="foot">Fuentes: WARC Media (2025); YouTube, Neal Mohan en Cannes Lions (jun 2025); Nielsen, Media Distributor Gauge (jul 2025).</p>
+
+</section>
+
+<section data-note="Las cifras por país son estimaciones de fuentes de la industria; el orden de magnitud es lo importante. El tercer punto es el corazón del argumento: si la iglesia no responde, el algoritmo mostrará otra respuesta." id="youtube-latam" class="pale">
+<p class="eyebrow">YouTube en Latinoamérica</p>
+<h2>En nuestros países, YouTube es la nueva televisión</h2>
+<div class="row" style="flex:1;gap:80px;align-items:center">
+<div class="col" style="flex:1.35;gap:36px">
+<p class="small" style="color:var(--muted)">Usuarios de YouTube y porcentaje de la población</p>
+<div class="hbar-row rise" style="--i:1"><p class="hbar-name">México</p><div class="hbar-track"><div class="hbar-fill" style="width:67%"></div></div><p class="hbar-val"><b>89,4 M</b> · 67&#160;%</p></div>
+<div class="hbar-row rise" style="--i:2"><p class="hbar-name">Argentina</p><div class="hbar-track"><div class="hbar-fill" style="width:73%"></div></div><p class="hbar-val"><b>33,7 M</b> · 73&#160;%</p></div>
+<div class="hbar-row rise" style="--i:3"><p class="hbar-name">Colombia</p><div class="hbar-track"><div class="hbar-fill" style="width:61%"></div></div><p class="hbar-val"><b>32,8 M</b> · 61&#160;%</p></div>
+<p class="small">En México llega al <b>76&#160;% de quienes usan internet</b>, por encima de Facebook e Instagram.</p>
+</div>
+<div class="col card" style="flex:1">
+<p class="tag">QUÉ SIGNIFICA PARA LA IGLESIA</p>
+<p class="txt">Un video no depende de un horario de radio o TV: queda disponible y sigue respondiendo preguntas durante años.</p>
+<p class="txt">El mismo mensaje llega a México, Colombia, Perú o a los latinos en EE. UU. sin costo de distribución.</p>
+<p class="txt">Quien busca «qué dice la Biblia sobre…» encuentra una respuesta fiel, o encuentra otra cosa.</p>
+</div>
+</div>
+<p class="foot">Fuentes: AIR Media-Tech con datos de octubre de 2026 (estimaciones); DataReportal, enero de 2025, citado por Xataka México.</p>
+
+</section>
+
+<section data-note="El canal es socio de YouTube desde agosto de 2021. El 64&#160;% de espectadores recurrentes indica que es un recurso de consumo habitual, no de descubrimiento casual." id="plataforma" class="dark">
+<p class="eyebrow">Lo que ya tenemos</p>
+<h2>Eternidad+ ya es una plataforma propia, construida durante doce años</h2>
+<div class="grid4" style="flex:1;align-items:start;margin-top:16px">
+<div class="stat rise" style="--i:1"><p class="big">12,2 M</p><p class="big-label">vistas acumuladas desde 2014</p></div>
+<div class="stat rise" style="--i:2"><p class="big">2,27 M</p><p class="big-label">horas de enseñanza bíblica vistas</p></div>
+<div class="stat rise" style="--i:3"><p class="big">120.729</p><p class="big-label">suscriptores, con audiencia en más de 35 países</p></div>
+<div class="stat rise" style="--i:4"><p class="big">64&#160;%</p><p class="big-label">de las vistas son de personas que regresan</p></div>
+</div>
+<p class="lead">No es un experimento: es un púlpito digital que ya tiene una congregación fiel. La pregunta es cómo servirla mejor y alcanzar a más.</p>
+<p class="foot">Fuente: YouTube Studio de Eternidad+, «Desde siempre» (31 ene 2014 – 2 dic 2026); espectadores recurrentes: últimos 90 días al 12 oct 2026.</p>
+
+</section>
+
+<section data-note="Somos transparentes con la tendencia: las vistas se mantienen en unos 2,2 millones al año, pero el crecimiento de suscriptores bajó de 30 mil a 11 mil. Esto no es un fracaso del contenido sino del modelo de canal único." id="tendencia">
+<p class="eyebrow">Lo que dicen nuestros datos</p>
+<h2>Las vistas se sostienen; los suscriptores nuevos bajan</h2>
+<div class="row" style="flex:1;gap:96px;align-items:flex-start">
+<div class="col" style="flex:0 0 auto;gap:16px">
+<p class="small" style="color:var(--muted)">Suscriptores nuevos por año (septiembre a septiembre)</p>
+<div class="vbar-wrap" style="height:430px">
+<div class="vbar"><p class="vbar-val">+30,4 K</p><div class="vbar-fill" style="height:320px"></div></div>
+<div class="vbar"><p class="vbar-val">+19,5 K</p><div class="vbar-fill" style="height:205px"></div></div>
+<div class="vbar"><p class="vbar-val">+11,1 K</p><div class="vbar-fill" style="height:117px;background:var(--blue)"></div></div>
+</div>
+<div class="row" style="gap:56px"><p class="vbar-lab">2023–24<br>3,2 M vistas</p><p class="vbar-lab">2024–25<br>2,2 M vistas</p><p class="vbar-lab">2025–26<br>2,2 M vistas</p></div>
+</div>
+<div class="col" style="gap:28px;padding-bottom:40px">
+<h3>Cómo lo leemos</h3>
+<p style="font-size:28px">Un solo canal que le habla a todos a la vez llega a un techo: YouTube recomienda los videos a quien demuestra hablarle a alguien concreto.</p>
+<p style="font-size:28px">La enseñanza no perdió valor; lo que se agotó es el alcance de un canal general.</p>
+<p style="font-size:28px">Por eso proponemos <b>diversificar</b>: más puertas, el mismo mensaje.</p>
+</div>
+</div>
+<p class="foot">Fuente: YouTube Studio de Eternidad+, periodos 1 sep – 30 sep de cada año. Horas vistas: 638,6 K → 342,6 K → 305,3 K.</p>
+
+</section>
+
+<section data-note="Dos lecturas: la audiencia femenina ya existe y consume más tiempo; los jóvenes casi no nos encuentran. El ministerio de IBSJ ya sirve a todo el continente: México y los latinos en EE. UU. son más de un tercio de la audiencia." id="audiencia">
+<p class="eyebrow">Quién nos ve hoy</p>
+<h2>La audiencia de Eternidad+: mayoría de mujeres, adultos y muy pocos jóvenes</h2>
+<div class="row" style="flex:1;gap:72px">
+<div class="panel rise" style="--i:1">
+<h3>Mujeres y hombres</h3>
+<p class="big" style="color:var(--ink)">55&#160;%</p>
+<p style="font-size:26px">del tiempo de visualización lo ponen <b>mujeres</b> (51,7&#160;% de las vistas). Además ven más minutos por video.</p>
+<p class="take">Ya existe una audiencia femenina formada.</p>
+</div>
+<div class="panel rise" style="--i:2">
+<h3>Edad (% de vistas)</h3>
+<div class="mini-row"><p class="mini-lab">18–24</p><div class="mini-track"><div class="mini-fill" style="width:11%;background:var(--blue)"></div></div><p class="mini-val">3,0&#160;%</p></div>
+<div class="mini-row"><p class="mini-lab">25–34</p><div class="mini-track"><div class="mini-fill" style="width:72%"></div></div><p class="mini-val">19,3&#160;%</p></div>
+<div class="mini-row"><p class="mini-lab">35–44</p><div class="mini-track"><div class="mini-fill" style="width:100%"></div></div><p class="mini-val">26,9&#160;%</p></div>
+<div class="mini-row"><p class="mini-lab">45–54</p><div class="mini-track"><div class="mini-fill" style="width:88%"></div></div><p class="mini-val">23,8&#160;%</p></div>
+<div class="mini-row"><p class="mini-lab">55–64</p><div class="mini-track"><div class="mini-fill" style="width:63%"></div></div><p class="mini-val">16,8&#160;%</p></div>
+<div class="mini-row"><p class="mini-lab">65 y más</p><div class="mini-track"><div class="mini-fill" style="width:38%"></div></div><p class="mini-val">10,2&#160;%</p></div>
+<p class="take">Los menores de 25 son apenas el 3&#160;%.</p>
+</div>
+<div class="panel rise" style="--i:3">
+<h3>Países (% de vistas)</h3>
+<div class="mini-row"><p class="mini-lab">México</p><div class="mini-track"><div class="mini-fill" style="width:100%"></div></div><p class="mini-val">21,0&#160;%</p></div>
+<div class="mini-row"><p class="mini-lab">EE. UU.</p><div class="mini-track"><div class="mini-fill" style="width:69%"></div></div><p class="mini-val">14,4&#160;%</p></div>
+<div class="mini-row"><p class="mini-lab">Colombia</p><div class="mini-track"><div class="mini-fill" style="width:42%"></div></div><p class="mini-val">8,7&#160;%</p></div>
+<div class="mini-row"><p class="mini-lab">Argentina</p><div class="mini-track"><div class="mini-fill" style="width:35%"></div></div><p class="mini-val">7,3&#160;%</p></div>
+<div class="mini-row"><p class="mini-lab">R. Dominicana</p><div class="mini-track"><div class="mini-fill" style="width:32%"></div></div><p class="mini-val">6,7&#160;%</p></div>
+<div class="mini-row"><p class="mini-lab">Perú</p><div class="mini-track"><div class="mini-fill" style="width:31%"></div></div><p class="mini-val">6,5&#160;%</p></div>
+<p class="take">El 93&#160;% de la audiencia está fuera de R. Dominicana.</p>
+</div>
+</div>
+<p class="foot">Fuente: YouTube Studio de Eternidad+, exportación de septiembre de 2026 (1,88 M vistas analizadas).</p>
+
+</section>
+
+<section data-note="Esta tabla justifica la primera diversificación: la música atrae a personas que vienen a adorar, no a una clase. Por eso nació Eternidad Music. Y muestra que las preguntas doctrinales claras son lo que más engancha." id="pilares" class="pale">
+<p class="eyebrow">Qué contenido funciona</p>
+<h2>Cada tema atrae a una audiencia distinta</h2>
+<div class="row" style="flex:1;gap:72px">
+<div class="col data" style="flex:1.4">
+<table style="font-size:28px;color:var(--body)">
+<tr><th style="width:38%;text-align:left">Pilar del catálogo</th><th style="text-align:right">Videos</th><th style="text-align:right">% de vistas</th><th style="text-align:right">Clics (CTR)</th><th style="text-align:right">Suscriptores por mil vistas</th></tr>
+<tr><td>Matrimonio</td><td style="text-align:right">123</td><td style="text-align:right">21&#160;%</td><td style="text-align:right">4,2&#160;%</td><td style="text-align:right">11,1</td></tr>
+<tr><td>Cultura y apologética</td><td style="text-align:right">88</td><td style="text-align:right">16&#160;%</td><td style="text-align:right">5,8&#160;%</td><td style="text-align:right">14,0</td></tr>
+<tr><td>Doctrina (Pensemos Bíblicamente)</td><td style="text-align:right">40</td><td style="text-align:right">16&#160;%</td><td style="text-align:right">6,6&#160;%</td><td style="text-align:right">10,9</td></tr>
+<tr><td>Hijos y familia</td><td style="text-align:right">70</td><td style="text-align:right">8&#160;%</td><td style="text-align:right">4,2&#160;%</td><td style="text-align:right">10,3</td></tr>
+<tr><td>Hombres de Verdad</td><td style="text-align:right">30</td><td style="text-align:right">3&#160;%</td><td style="text-align:right">4,8&#160;%</td><td style="text-align:right">10,8</td></tr>
+<tr><td>Música</td><td style="text-align:right">21</td><td style="text-align:right">22&#160;%</td><td style="text-align:right">4,9&#160;%</td><td style="text-align:right">3,9</td></tr>
+</table>
+</div>
+<div class="col" style="flex:1;gap:24px">
+<p class="take">La música trae el 22&#160;% de las vistas, pero casi no convierte en suscriptores: su público busca otra cosa.</p>
+<p class="take">La doctrina directa y la apologética son las que más clics y suscriptores generan.</p>
+<p class="take">Matrimonio y familia son el grueso del catálogo y el punto de entrada de muchas mujeres.</p>
+</div>
+</div>
+<p class="foot">Fuente: YouTube Studio de Eternidad+, 500 videos más vistos (31 ene 2014 – 2 dic 2026). CTR del canal: 4,55&#160;%.</p>
+
+</section>
+
+<section data-note="Hay millones de personas que dejaron una tradición y no saben bien en qué creen, o que llegaron a iglesias evangélicas de enseñanza débil. La desconfianza en las iglesias crece: un contenido serio, bíblico y claro tiene una oportunidad real." id="panorama" class="dark">
+<p class="eyebrow">La audiencia cristiana en Latinoamérica</p>
+<h2>Un continente que cambia de fe y sigue buscando a Dios</h2>
+<div class="grid4" style="margin-top:8px">
+<div class="stat rise" style="--i:1"><p class="big" style="font-size:76px">80 → 55&#160;%</p><p class="big-label">católicos, de 1995 a hoy</p></div>
+<div class="stat rise" style="--i:2"><p class="big" style="font-size:76px">6 → 19&#160;%</p><p class="big-label">evangélicos en el mismo periodo</p></div>
+<div class="stat rise" style="--i:3"><p class="big" style="font-size:76px">16&#160;%</p><p class="big-label">dice no tener ninguna religión</p></div>
+<div class="stat rise" style="--i:4"><p class="big" style="font-size:76px">72 → 63&#160;%</p><p class="big-label">confía en las iglesias</p></div>
+</div>
+<div class="grid2" style="margin-top:72px">
+<p class="lead">El 53&#160;% se declara practicante, y en Brasil, Colombia, México y Perú la mitad o más dice que la religión es <b>muy importante</b> en su vida.</p>
+<p class="lead">La mayoría de los protestantes ora a diario, y las mujeres oran y asisten más que los hombres en casi todos los países.</p>
+</div>
+<p class="foot">Fuentes: Latinobarómetro, «La religión en América Latina, 1995-2025/2026» (nov 2026); Pew Research Center, encuesta de 2024 en seis países (ene 2026).</p>
+
+</section>
+
+<section data-note="No presentamos estos datos como diagnóstico clínico sino como realidad pastoral: estas son las cargas con las que la gente llega a YouTube a las 11 de la noche. La iglesia tiene una palabra de consuelo y verdad para cada una." id="dolores">
+<p class="eyebrow">Los dolores de nuestra generación</p>
+<h2>Detrás de cada búsqueda hay una persona que sufre</h2>
+<div class="grid3" style="flex:1;align-content:start">
+<div class="card rise" style="--i:1"><p class="tag">ANSIEDAD</p><p class="txt">El 7,3&#160;% de la población de Latinoamérica vivía con un trastorno de ansiedad en 2021, más que el promedio mundial.</p></div>
+<div class="card rise" style="--i:2"><p class="tag">DEPRESIÓN</p><p class="txt">Afecta <b>el doble a las mujeres</b> que a los hombres; es la segunda causa de años vividos con discapacidad en mujeres.</p></div>
+<div class="card rise" style="--i:3"><p class="tag">SIN ACOMPAÑAMIENTO</p><p class="txt">Más de 3 de cada 4 personas con un trastorno mental no reciben ninguna atención en la región.</p></div>
+<div class="card rise" style="--i:4"><p class="tag">DESESPERANZA</p><p class="txt">Las Américas es la única región del mundo donde el suicidio aumenta: +17&#160;% desde el año 2000.</p></div>
+<div class="card rise" style="--i:5"><p class="tag">PRESIÓN ECONÓMICA</p><p class="txt">Una de cada dos mujeres está fuera del mercado laboral; los jóvenes triplican el desempleo de los adultos (11,5&#160;% frente a 4,5&#160;%).</p></div>
+<div class="card rise" style="--i:6"><p class="tag">DESCONFIANZA</p><p class="txt">La confianza en las iglesias cayó nueve puntos; muchos buscan respuestas fuera de una congregación.</p></div>
+</div>
+<p class="foot">Fuentes: PNUD, «Fuertes por fuera, luchando por dentro» (ago 2025); OPS/OMS, Salud mental; CEPAL, Panorama Social 2025; Latinobarómetro 2025/2026.</p>
+
+</section>
+
+<section data-note="Son estimaciones de una herramienta de la industria, útiles para comparar órdenes de magnitud. La lectura pastoral: hay hambre de la Palabra y preguntas muy concretas que hoy responde quien publica primero, no quien enseña mejor." id="busquedas" class="pale">
+<p class="eyebrow">Qué se busca</p>
+<h2>Búsquedas mensuales en YouTube, en español</h2>
+<div class="row" style="flex:1;gap:80px">
+<div class="col" style="flex:1.25;gap:14px">
+<div class="kw-row"><p class="kw-lab">dios</p><div class="kw-track"><div class="kw-fill" style="width:100%"></div></div><p class="kw-val">8,9 M</p></div>
+<div class="kw-row"><p class="kw-lab">biblia</p><div class="kw-track"><div class="kw-fill" style="width:63%"></div></div><p class="kw-val">5,6 M</p></div>
+<div class="kw-row"><p class="kw-lab">música cristiana</p><div class="kw-track"><div class="kw-fill" style="width:23%"></div></div><p class="kw-val">2,0 M</p></div>
+<div class="kw-row"><p class="kw-lab">ansiedad</p><div class="kw-track"><div class="kw-fill" style="width:14%"></div></div><p class="kw-val">1,3 M</p></div>
+<div class="kw-row"><p class="kw-lab">matrimonio</p><div class="kw-track"><div class="kw-fill" style="width:8%"></div></div><p class="kw-val">730 K</p></div>
+<div class="kw-row"><p class="kw-lab">adoración cristiana</p><div class="kw-track"><div class="kw-fill" style="width:5%"></div></div><p class="kw-val">405 K</p></div>
+<div class="kw-row"><p class="kw-lab">qué dice la Biblia</p><div class="kw-track"><div class="kw-fill" style="width:2.4%;background:var(--blue)"></div></div><p class="kw-val">211 K ↑63&#160;%</p></div>
+<div class="kw-row"><p class="kw-lab">Sugel Michelén</p><div class="kw-track"><div class="kw-fill" style="width:1.2%;background:var(--blue)"></div></div><p class="kw-val">103 K</p></div>
+<div class="kw-row"><p class="kw-lab">prédicas cristianas</p><div class="kw-track"><div class="kw-fill" style="width:0.8%"></div></div><p class="kw-val">66 K ↑35&#160;%</p></div>
+<div class="kw-row"><p class="kw-lab">oración diaria</p><div class="kw-track"><div class="kw-fill" style="width:0.5%"></div></div><p class="kw-val">44 K</p></div>
+</div>
+<div class="col" style="flex:1;gap:26px">
+<p class="take">«Qué dice la Biblia» creció 63&#160;%: la gente quiere respuestas bíblicas directas.</p>
+<p class="take">El nombre de uno de nuestros pastores se busca unas 100.000 veces al mes.</p>
+<p class="take">Preguntas concretas: «cómo saber si una iglesia es de sana doctrina», «cómo es una relación cristiana de novios».</p>
+<p class="take">En nuestra propia encuesta de Comunidad, el tema más pedido fue <b>finanzas bíblicas: 40&#160;%</b> de 445 votos.</p>
+</div>
+</div>
+<p class="foot">Fuentes: vidIQ, estimaciones de búsquedas mensuales en YouTube (consultado el 3 dic 2026); encuesta de la pestaña Comunidad de Eternidad+ (2026).</p>
+
+</section>
+
+<section data-note="Una señal de EE. UU. (Barna, 2025): los hombres jóvenes vuelven a leer la Biblia, mientras las mujeres jóvenes se alejan más que nunca de la iglesia. No es un dato de Latinoamérica, pero confirma que cada audiencia necesita un camino propio." id="segmentos">
+<p class="eyebrow">Necesidades por audiencia</p>
+<h2>No es lo mismo hablarle a una madre que a un joven universitario</h2>
+<div class="grid4" style="flex:1;gap:32px;align-items:start">
+<div class="seg rise" style="--i:1"><h3>Mujeres</h3><p class="k">Viven</p><p class="t">Agotamiento en el hogar, ansiedad, identidad, soledad.</p><p class="k">Preguntan</p><p class="t">¿Cómo amar a un esposo difícil? ¿Cómo hablar de sexualidad con mis hijos?</p><p class="k">Respuesta</p><p class="t">Identidad en Cristo; Tito 2: mujeres maduras que enseñan.</p></div>
+<div class="seg rise" style="--i:2"><h3>Hombres</h3><p class="k">Viven</p><p class="t">Pornografía, presión económica, ira, aislamiento.</p><p class="k">Preguntan</p><p class="t">¿Cómo liderar mi hogar sin autoritarismo? ¿Cómo salir de deudas?</p><p class="k">Respuesta</p><p class="t">Efesios 5, mayordomía, hermandad y rendición de cuentas.</p></div>
+<div class="seg rise" style="--i:3"><h3>Jóvenes</h3><p class="k">Viven</p><p class="t">Desempleo, crisis de los 20, ideas de la universidad y las redes.</p><p class="k">Preguntan</p><p class="t">¿Por qué creer? ¿Cómo saber si una iglesia es sana?</p><p class="k">Respuesta</p><p class="t">Apologética y doctrina clara frente al evangelio de la prosperidad.</p></div>
+<div class="seg rise" style="--i:4"><h3>Familias</h3><p class="k">Viven</p><p class="t">Ofensas entre esposos, hijos adultos en casa, crianza en una cultura hostil.</p><p class="k">Preguntan</p><p class="t">¿Cómo perdonar? ¿Cómo guiar a hijos en confusión?</p><p class="k">Respuesta</p><p class="t">Teología bíblica del matrimonio y la paternidad.</p></div>
+</div>
+<p class="foot">Fuentes: temas de interés por audiencia y preguntas de la comunidad de Eternidad+ (informe interno, oct 2026); temas más vistos del catálogo.</p>
+
+</section>
+
+<section data-note="Este cuadro es solo ilustrativo: los temas y textos concretos los definen los pastores y maestros. El orden siempre es el mismo: la necesidad abre la puerta, la Escritura da la respuesta, el formato solo la hace llegar." id="respuesta">
+<p class="eyebrow">Cómo responde la iglesia</p>
+<h2>De la necesidad a la verdad bíblica</h2>
+<div class="data" style="flex:1">
+<table style="font-size:26px;color:var(--body)">
+<tr><th style="width:25%;text-align:left">Necesidad que vemos</th><th style="width:45%;text-align:left">Verdad bíblica que responde</th><th style="text-align:left">Formato posible</th></tr>
+<tr><td>Ansiedad y temor</td><td>La providencia y el cuidado del Padre (Fil 4:6-7; Mt 6:25-34)</td><td>Serie devocional breve y Shorts</td></tr>
+<tr><td>Identidad y valor</td><td>Creados a imagen de Dios, aceptos en Cristo (Gn 1:27; Ef 1:3-7)</td><td>Enseñanza para mujeres</td></tr>
+<tr><td>Deudas y presión económica</td><td>Mayordomía y contentamiento (Pr 22:7; 1 Ti 6:6-10)</td><td>Serie práctica de finanzas bíblicas</td></tr>
+<tr><td>Confusión doctrinal</td><td>La suficiencia de la Escritura y las marcas de una iglesia sana (2 Ti 3:16-17)</td><td>Pensemos Bíblicamente, apologética</td></tr>
+<tr><td>Matrimonios en crisis</td><td>Pacto, perdón y amor sacrificial (Ef 4:32; 5:22-33)</td><td>Episodios largos y preguntas y respuestas</td></tr>
+</table>
+</div>
+<p class="foot" style="color:var(--dark)"><b>Método:</b> escuchar la necesidad, enseñar el principio bíblico, proponer un paso concreto.</p>
+
+</section>
+
+<section data-note="Cuando un canal habla de todo, el sistema no sabe a quién recomendarlo. Cuando un canal se dedica a un público, YouTube lo muestra a más personas de ese público. Es lo mismo que separar la clase de damas de la de jóvenes: no cambia el contenido, cambia el aula." id="por-que" class="dark">
+<p class="eyebrow">La propuesta</p>
+<h2>Diversificar: comunicación, no doctrina</h2>
+<div class="row" style="flex:1;gap:72px;align-items:flex-start">
+<div class="col" style="gap:24px">
+<h3>La iglesia ya lo hace cada domingo</h3>
+<p style="font-size:28px">Hay ministerio de niños, de jóvenes, de mujeres y escuela dominical por edades: la misma confesión de fe, enseñada en el aula adecuada.</p>
+<p class="verse" style="font-size:34px">«Las ancianas… que enseñen a las mujeres jóvenes».</p><p class="ref">Tito 2:3-4</p>
+</div>
+<div class="col" style="gap:20px">
+<div class="card rise" style="padding:28px;gap:10px;--i:1"><p class="tag">UNA SOLA CONFESIÓN</p><p class="txt">Todos los canales enseñan lo mismo, bajo la misma supervisión pastoral.</p></div>
+<div class="card rise" style="padding:28px;gap:10px;--i:2"><p class="tag">VARIAS PUERTAS</p><p class="txt">Cada canal habla el lenguaje de su audiencia: música, mujeres, cosmovisión.</p></div>
+<div class="card rise" style="padding:28px;gap:10px;--i:3"><p class="tag">MÁS ALCANCE</p><p class="txt">YouTube recomienda un canal especializado a quien ya busca ese tema: llegamos a muchas más mujeres, por ejemplo.</p></div>
+</div>
+</div>
+
+</section>
+
+<section data-note="Eternidad Music ya muestra el modelo: la música, que traía muchas vistas pero pocos suscriptores al canal principal, ahora tiene su propia casa. El canal principal funciona como puente hacia los nuevos canales." id="ecosistema" class="pale">
+<p class="eyebrow">El ecosistema Eternidad+</p>
+<h2>Un ministerio, varios canales</h2>
+<p class="umbrella">Ministerio de IBSJ · una confesión de fe · una supervisión pastoral · un mismo equipo</p>
+<div class="grid4" style="gap:32px;margin-top:32px;align-items:start">
+<div class="chan rise" style="--i:1"><p class="pill on">Activo desde 2014</p><h3>Eternidad+</h3><p class="t">Canal principal: cosmovisión, doctrina, matrimonio y familia. Programas como Pensemos Bíblicamente, Hombres de Verdad y Contracultura.</p></div>
+<div class="chan rise" style="--i:2"><p class="pill on">Público desde el 27 nov</p><h3>Eternidad Music</h3><p class="t">Conciertos publicados canción por canción e himnos en vivo. 78 suscriptores y 40 videos en su primera semana.</p></div>
+<div class="chan rise" style="--i:3"><p class="pill">Propuesto · 2027</p><h3>E+ Mujeres</h3><p class="t">Enseñanza para mujeres, en alianza con el ministerio de mujeres. Lanzamiento junto a la conferencia de mayo de 2027.</p></div>
+<div class="chan rise" style="--i:4"><p class="pill">Por evaluar</p><h3>Jóvenes</h3><p class="t">Hoy son solo el 3&#160;% de nuestra audiencia. Primero, contenido para jóvenes dentro de Eternidad+; un canal propio solo si los datos lo justifican.</p></div>
+</div>
+<p class="foot">Datos de Eternidad Music: YouTube Studio, 2 dic 2026.</p>
+
+</section>
+
+<section data-note="Agradecer los lineamientos de música: ya se aplican en la selección del repertorio de Eternidad Music. Para E+ Mujeres pedimos un documento equivalente antes de producir el primer contenido." id="salvaguardas">
+<p class="eyebrow">Salvaguardas doctrinales</p>
+<h2>Todo el contenido sigue bajo autoridad pastoral</h2>
+<div class="row" style="flex:1;gap:72px">
+<div class="col" style="flex:1.2;gap:20px">
+<h3>Sus lineamientos ya guían a Eternidad Music</h3>
+<div class="crit"><p class="n">1</p><p class="t">Lo que se canta enseña: lo elegimos con el mismo rigor que la predicación (Col 3:16).</p></div>
+<div class="crit"><p class="n">2</p><p class="t">No basta con que no haya error: cada canción debe comunicar verdades claras.</p></div>
+<div class="crit"><p class="n">3</p><p class="t">Afectos despertados por la verdad, no por la atmósfera musical (1 Co 14:15).</p></div>
+<div class="crit"><p class="n">4</p><p class="t">Evaluamos la trayectoria y las asociaciones ministeriales de cada compositor.</p></div>
+<div class="crit"><p class="n">5</p><p class="t">Sin cultura de celebridades: el protagonista es Cristo, no el intérprete.</p></div>
+</div>
+<div class="col card" style="flex:1;background:var(--dark);border-color:var(--dark);gap:24px">
+<p class="tag" style="color:var(--blue)">EL PROCESO PARA CADA CANAL</p>
+<div class="step"><h3 style="color:var(--light)">1. Propuesta con datos</h3><p class="t">Temas y formatos según las necesidades medidas.</p></div>
+<div class="step"><h3 style="color:var(--light)">2. Lineamientos pastorales</h3><p class="t">Criterios escritos por los pastores para cada canal.</p></div>
+<div class="step"><h3 style="color:var(--light)">3. Revisión teológica</h3><p class="t">Nada se publica sin revisión previa.</p></div>
+<div class="step"><h3 style="color:var(--light)">4. Reporte</h3><p class="t">Resultados a la Junta cada mes.</p></div>
+</div>
+</div>
+<p class="foot">Fuente: «Algunos principios sobre el uso de canciones cristianas», documento del cuerpo pastoral de IBSJ.</p>
+
+</section>
+
+<section data-note="La alianza permite empezar con contenido probado y con una curaduría que ya conoce a las mujeres de la iglesia. Los temas iniciales saldrían de cruzar los datos de búsqueda con el criterio de las líderes, siempre dentro de los lineamientos que den los pastores." id="mujeres" class="pale">
+<p class="eyebrow">Propuesta de alianza</p>
+<h2>E+ Mujeres, de la mano del ministerio de mujeres de IBSJ</h2>
+<div class="grid3" style="flex:1;align-items:start">
+<div class="col" style="gap:20px">
+<p class="big" style="color:var(--ink)">8,3&#160;%</p>
+<p style="font-size:26px">es el porcentaje de clics de «Tres cualidades de la mujer piadosa», de la serie <b>Mujeres en la Verdad</b> (Tito 2:3-5). El promedio del canal es 4,55&#160;%.</p>
+<p class="take">El contenido para mujeres ya demostró que atrae, y ellas ya son el 55&#160;% del tiempo de visualización.</p>
+</div>
+<div class="card">
+<p class="tag">EL MINISTERIO DE MUJERES APORTA</p>
+<ul class="list" style="font-size:26px"><li>Años de trabajo con contenidos para mujeres</li><li>Curaduría y revisión de temas</li><li>Maestras y voces del canal</li><li>Conexión con la conferencia de mayo de 2027</li></ul>
+</div>
+<div class="card">
+<p class="tag">ETERNIDAD+ APORTA</p>
+<ul class="list" style="font-size:26px"><li>Producción, edición y publicación</li><li>Datos de lo que buscan las mujeres, por tema</li><li>Una audiencia femenina ya formada</li><li>Reportes de alcance a pastores y Junta</li></ul>
+</div>
+</div>
+<p class="foot">Fuente: YouTube Studio de Eternidad+ (CTR del video: 8,29&#160;%; «¿Cómo amar a tu esposo?» de la misma serie: 7,56&#160;%).</p>
+
+</section>
+
+<section data-note="Las fechas de mayo dependen de la confirmación de la conferencia. Cada mes se presenta un informe a la Junta con avances y métricas." id="ruta">
+<p class="eyebrow">Hoja de ruta</p>
+<h2>Los próximos nueve meses</h2>
+<div class="tl" style="flex:1;align-items:start;margin-top:24px">
+<div class="tl-item now rise" style="--i:1"><p class="tl-date">Diciembre 2026</p><h3>Eternidad Music en marcha</h3><p class="t">Conciertos por canción; Eternidad+ funciona como puente hacia el nuevo canal.</p></div>
+<div class="tl-item rise" style="--i:2"><p class="tl-date">Ene – mar 2027</p><h3>Bases de E+ Mujeres</h3><p class="t">Lineamientos pastorales, acuerdo con el ministerio de mujeres y temario basado en datos.</p></div>
+<div class="tl-item rise" style="--i:3"><p class="tl-date">19 feb 2027</p><h3>Concierto en IBSJ</h3><p class="t">Primer concierto en vivo de Eternidad Music, en el auditorio de la iglesia.</p></div>
+<div class="tl-item rise" style="--i:4"><p class="tl-date">Mayo 2027</p><h3>Lanzamiento de E+ Mujeres</h3><p class="t">Junto a la conferencia de mujeres (fecha y lugar por confirmar).</p></div>
+<div class="tl-item rise" style="--i:5"><p class="tl-date">Agosto 2027</p><h3>Evaluación</h3><p class="t">Resultados de los canales y decisión sobre una línea para jóvenes.</p></div>
+</div>
+
+</section>
+
+<section data-note="Cerrar con las peticiones claras y abrir espacio a preguntas. Si hay tiempo, mostrar en vivo el canal Eternidad Music." id="peticiones" class="pale">
+<p class="eyebrow">Lo que pedimos</p>
+<h2>Cuatro peticiones al cuerpo pastoral</h2>
+<div class="grid2" style="flex:1;gap:36px;align-content:start">
+<div class="card rise" style="--i:1"><h3>1. Lineamientos para E+ Mujeres</h3><p class="txt">Un documento de criterios como el que ya nos dieron para la música.</p></div>
+<div class="card rise" style="--i:2"><h3>2. Aval para la alianza</h3><p class="txt">Formalizar el trabajo conjunto y la curaduría del ministerio de mujeres.</p></div>
+<div class="card rise" style="--i:3"><h3>3. Revisión teológica</h3><p class="txt">Designar quién revisa el contenido de cada canal antes de publicar.</p></div>
+<div class="card rise" style="--i:4"><h3>4. Prioridades</h3><p class="txt">Indicarnos qué necesidades de la audiencia atender primero.</p></div>
+</div>
+<p class="lead" style="margin-top:32px">Y, sobre todo, sus oraciones por este ministerio.</p>
+
+</section>
+
+<section data-note="Gracias. Preguntas y conversación." id="cierre" class="dark" style="justify-content:center">
+<div class="col" style="flex:0 0 auto;width:1400px;gap:8px">
+<div class="rule"></div>
+<p class="verse rise" style="font-size:52px">«A quien anunciamos, amonestando a todo hombre, y enseñando a todo hombre en toda sabiduría, a fin de presentar perfecto en Cristo Jesús a todo hombre».</p>
+<p class="ref rise" style="--i:2;font-size:28px">Colosenses 1:28 · RVR 1960</p>
+</div>
+<img src="logo-eplus.png" alt="Logotipo de Eternidad+" style="position:absolute;left:128px;bottom:96px;width:320px;height:61px;object-fit:contain">
+
+</section>
+
+<section data-note="" id="fuentes">
+<p class="eyebrow">Anexo</p>
+<h2>Fuentes</h2>
+<div class="grid2" style="gap:56px">
+<div class="col" style="gap:14px">
+<h3>Datos propios</h3>
+<p class="small">YouTube Studio de Eternidad+: estadísticas «Desde siempre» (2014 – 2 dic 2026), periodos anuales sep–sep, exportación de audiencia (sep 2026) y top 500 por pilares.</p>
+<p class="small">YouTube Studio de Eternidad Music (2 dic 2026).</p>
+<p class="small">Informe de análisis y estructuración multicanal (12 oct 2026) y temas de interés por audiencia.</p>
+<p class="small">Encuesta de la pestaña Comunidad de Eternidad+ (445 votos).</p>
+<p class="small">«Algunos principios sobre el uso de canciones cristianas», cuerpo pastoral de IBSJ.</p>
+</div>
+<div class="col" style="gap:14px">
+<h3>Fuentes externas</h3>
+<p class="small">Latinobarómetro, «La religión en América Latina, 1995-2025/2026» (nov 2026).</p>
+<p class="small">Pew Research Center, «Catholicism Has Declined in Latin America Over the Past Decade» (ene 2026).</p>
+<p class="small">Nielsen, Media Distributor Gauge (jul 2025); YouTube, Cannes Lions (jun 2025); WARC Media (2025).</p>
+<p class="small">AIR Media-Tech (oct 2026) y DataReportal (ene 2025): usuarios de YouTube por país.</p>
+<p class="small">PNUD (ago 2025); OPS/OMS, Salud mental; CEPAL, Panorama Social 2025.</p>
+<p class="small">vidIQ, estimaciones de búsquedas en YouTube (3 dic 2026). Barna Group, State of the Church 2025 (EE. UU.).</p>
+</div>
+</div>
+</section>
+
+</div></div>
+<div id="notes"></div>
+<div id="bar"><button id="prev" aria-label="Diapositiva anterior">‹ Anterior</button><span id="count"></span><button id="next" aria-label="Diapositiva siguiente">Siguiente ›</button><button id="nt">Notas</button><button id="fs">Pantalla completa</button></div>
+<script>
+const S=[...document.querySelectorAll('#deck>section')],deck=document.getElementById('deck'),stage=document.getElementById('stage'),N=document.getElementById('notes');
+let i=Math.max(0,Math.min(S.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const r=stage.getBoundingClientRect();deck.style.transform='scale('+Math.min(r.width/1920,r.height/1080)*0.97+')';}
+function show(n){i=Math.max(0,Math.min(S.length-1,n));S.forEach((s,k)=>s.classList.toggle('off',k!==i));
+S[i].querySelectorAll('.rise').forEach(e=>{e.style.animation='none';e.offsetHeight;e.style.animation='';});
+document.getElementById('count').textContent=(i+1)+' / '+S.length;N.textContent=S[i].dataset.note||'Sin notas.';history.replaceState(null,'','#'+(i+1));}
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('nt').onclick=()=>N.classList.toggle('on');
+document.getElementById('fs').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}else if(['ArrowLeft','PageUp'].includes(e.key))show(i-1);else if(e.key==='n')N.classList.toggle('on')});
+let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)show(i+(dx<0?1:-1));x0=null});
+addEventListener('resize',fit);fit();show(i);
+</script>
+</body></html>
