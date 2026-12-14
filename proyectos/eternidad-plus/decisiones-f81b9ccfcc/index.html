@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Eternidad+ · Mesa de decisiones | Truth Frame Studio</title>
+<title>Eternidad+ · Pendientes por resolver | Truth Frame Studio</title>
 <link rel="icon" href="/assets/iconos/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/assets/iconos/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/assets/iconos/apple-touch-icon.png">
@@ -92,6 +92,8 @@ section.grupo>p.desc{color:var(--sec);font-size:.93rem;margin-top:4px}
 .btn{background:var(--coral);color:#000;border:0;border-radius:10px;padding:11px 18px;font-weight:800;font-size:.93rem;cursor:pointer}
 .btn:disabled{opacity:.55;cursor:default}
 .btn.apoyo{background:var(--charcoal);color:#fff}
+.andres{display:flex;align-items:center;gap:8px;font-size:.88rem;color:var(--sec);cursor:pointer}
+.andres input{width:16px;height:16px;accent-color:var(--coral)}
 .msg{font-size:.88rem;color:var(--sec)}
 .msg.ok{color:var(--ok)}.msg.err{color:var(--err)}
 .oculta{display:none!important}
@@ -119,13 +121,13 @@ footer img{height:28px}
   <div class="wrap">
     <div class="marca">
       <img src="../assets/logo-eplus-circle.jpeg" alt="Eternidad+">
-      <div><div class="antetitulo">Eternidad+ · Para Andrés Figueroa</div><h1>Mesa de decisiones</h1></div>
+      <div><div class="antetitulo">Eternidad+ · Uso interno de TFS</div><h1>Pendientes por resolver</h1></div>
     </div>
-    <p class="intro">Andrés, aquí está, en un solo lugar, todo lo que necesitamos que decidas, elijas o nos escribas para seguir con el trabajo de <b>Eternidad+</b> y <b>Eternidad Music</b>. Están ordenadas por tema y por fecha: arriba, lo más urgente.</p>
+    <p class="intro">Las decisiones que tenemos abiertas en <b>Eternidad+</b> y <b>Eternidad Music</b>, en un solo lugar, ordenadas por tema y por fecha: arriba, lo más urgente. Las resolvemos nosotros. Si alguna necesita la opinión de Andrés, márcala y se la preguntas en persona.</p>
     <div class="pasos">
-      <div class="paso"><strong><span>1</span>Lee la tarjeta</strong>Cada una dice el tema, por qué lo necesitamos y para cuándo.</div>
-      <div class="paso"><strong><span>2</span>Elige o escribe</strong>Marca una opción, escribe la tuya o agrega un comentario.</div>
-      <div class="paso"><strong><span>3</span>Envía</strong>«Enviar a Diana» le llega al instante. Puedes volver y cambiarla.</div>
+      <div class="paso"><strong><span>1</span>Revisa la tarjeta</strong>El tema, por qué importa, el plazo y qué se hace con la decisión.</div>
+      <div class="paso"><strong><span>2</span>Decide o marca</strong>Elige una opción o escribe la tuya. Si depende de Andrés, márcalo.</div>
+      <div class="paso"><strong><span>3</span>Registra</strong>«Registrar» la guarda en la hoja de seguimiento. Puedes cambiarla después.</div>
     </div>
   </div>
 </header>
@@ -133,13 +135,13 @@ footer img{height:28px}
 <div class="barra">
   <div class="wrap">
     <div class="avance">
-      <div class="avance-txt" id="avanceTxt">0 de 0 enviadas</div>
+      <div class="avance-txt" id="avanceTxt">0 de 0 resueltas</div>
       <div class="riel"><i id="avanceRiel"></i></div>
     </div>
     <div class="filtros" role="group" aria-label="Mostrar">
       <button class="filtro" type="button" data-f="todas" aria-pressed="true">Todas</button>
-      <button class="filtro" type="button" data-f="pendientes" aria-pressed="false">Por responder</button>
-      <button class="filtro" type="button" data-f="enviadas" aria-pressed="false">Enviadas</button>
+      <button class="filtro" type="button" data-f="pendientes" aria-pressed="false">Pendientes</button>
+      <button class="filtro" type="button" data-f="enviadas" aria-pressed="false">Resueltas</button>
     </div>
   </div>
 </div>
@@ -148,18 +150,18 @@ footer img{height:28px}
   <nav class="grupos" id="indice" aria-label="Temas"></nav>
   <div id="mesa"></div>
   <div class="cierre">
-    <h2>¿Respondiste varias sin enviarlas?</h2>
-    <p>Este botón manda a Diana todas las respuestas que tengas escritas y todavía no se hayan enviado. Tus respuestas también se guardan en este dispositivo, así que puedes terminar otro día.</p>
-    <div class="acciones"><button class="btn apoyo" type="button" id="enviarTodas">Enviar todas las pendientes</button><span class="msg" id="msgTodas" role="status"></span></div>
+    <h2>¿Resolviste varias sin registrarlas?</h2>
+    <p>Este botón registra en la hoja de seguimiento todas las decisiones escritas que todavía no se hayan registrado. Lo que escribes también se guarda en este navegador.</p>
+    <div class="acciones"><button class="btn apoyo" type="button" id="enviarTodas">Registrar todas</button><span class="msg" id="msgTodas" role="status"></span></div>
   </div>
 </main>
 
-<footer><div class="wrap"><img src="/assets/logos/Logo_TFS_white_2.svg" alt="Truth Frame Studio"><span>Preparado por Diana Cardona · Truth Frame Studio · Material confidencial de Eternidad+</span></div></footer>
+<footer><div class="wrap"><img src="/assets/logos/Logo_TFS_white_2.svg" alt="Truth Frame Studio"><span>Truth Frame Studio · Uso interno · Pendientes de Eternidad+</span></div></footer>
 
 <script>
 (function(){
 var URL='https://script.google.com/macros/s/AKfycbwBpL72KSp-kJQ2RzB195u-CJj-PyX0X770gAQx58-zDRMmprck7TLBlNaJAY8jE8EyYA/exec';
-var CLAVE='eplus-decisiones-v1';
+var CLAVE='eplus-pendientes-v1';
 var HOY=new Date();
 
 /* tipo: elegir | elegir-varias | escribir | fecha
@@ -169,20 +171,20 @@ var GRUPOS=[
 {id:'navidad',titulo:'Esta semana: Navidad y campaña',desc:'Se necesita antes del viernes 18 de diciembre para estrenar la recopilación y cerrar el regalo a los donantes.',items:[
  {id:'D01',tema:'Eternidad Music · Recopilación',plazo:'2026-12-15',tipo:'elegir',
   q:'¿Qué día entregan los editores la recopilación de Navidad (1 hora)?',
-  ctx:'Ya está aprobada la lista de 14 canciones (59:46) y el empaque (título, descripción y miniatura). Te enviamos el PDF con el orden y los IDs. La fecha límite para estrenar es el <b>viernes 18 de diciembre</b> en la noche.',
+  ctx:'Ya están aprobados la lista de 14 canciones (59:46) y el empaque (título, descripción y miniatura). El PDF con el orden y los IDs está listo. La fecha límite para estrenar es el <b>viernes 18 de diciembre</b> en la noche.',
   ops:[{t:'Martes 15'},{t:'Miércoles 16'},{t:'Jueves 17',n:'Queda justo: el estreno sería el viernes sin margen para revisar.'}],otra:true,
   campos:[{id:'quien',l:'¿Quién la edita?',tipo:'texto',ph:'Nombre del editor'}],
   uso:'Programamos el estreno, ajustamos los capítulos con la duración final y la ponemos primera en la lista de Navidad.'},
  {id:'D02',tema:'Regala Eternidad · Himnario',plazo:'2026-12-16',tipo:'elegir',
-  q:'¿Quién nos envía las letras de las canciones para el himnario de Navidad, y cuándo?',
+  q:'¿Quién consigue las letras de las canciones para el himnario de Navidad, y para cuándo?',
   ctx:'El regalo para los donantes es un PDF con las letras de las canciones del video largo. Necesitamos las letras <b>tal como se cantaron</b> (Word o diapositivas de proyección) y el nombre del traductor de cada versión en español.',
-  ops:[{t:'Te las mando yo'},{t:'Se las pido a otra persona del equipo',n:'Escribe su nombre abajo.'}],
+  ops:[{t:'Las pide Diana al equipo'},{t:'Las consigue otra persona',n:'Escribe su nombre abajo.'}],
   campos:[{id:'quien',l:'Nombre (si es otra persona)',tipo:'texto'},{id:'fecha',l:'¿Para qué día?',tipo:'fecha'}],
   uso:'Con las letras maquetamos el himnario con el diseño de Eternidad Music.'},
  {id:'D03',tema:'Regala Eternidad · Derechos',plazo:'2026-12-16',tipo:'elegir',
-  q:'¿Tenemos permiso para incluir la letra de «El pequeño tamborilero» y «Santo por siempre» en el himnario?',
+  q:'¿Hay permiso para incluir la letra de «El pequeño tamborilero» y «Santo por siempre» en el himnario?',
   ctx:'Son las dos canciones protegidas de la lista. Las demás son himnos antiguos. Sin permiso o licencia, esas dos van en el himnario solo con el título y un código QR al video.',
-  ops:[{t:'Sí, tenemos permiso o licencia',n:'Se incluye la letra completa.'},{t:'No: solo título y código QR'},{t:'Lo averiguo y te aviso'}],
+  ops:[{t:'Sí, tenemos permiso o licencia',n:'Se incluye la letra completa.'},{t:'No: solo título y código QR'},{t:'Hay que averiguarlo'}],
   uso:'Define si el himnario lleva esas dos letras.'},
  {id:'D04',tema:'Regala Eternidad · Cierre',plazo:'2026-12-18',tipo:'elegir',
   q:'¿Hasta qué fecha va la campaña Regala Eternidad?',
@@ -190,14 +192,14 @@ var GRUPOS=[
   ops:[{t:'Jueves 31 de diciembre'},{t:'Miércoles 6 de enero (Día de Reyes)'}],otra:true,
   uso:'Programamos el cierre, el cambio de portadas y la medición final.'},
  {id:'D05',tema:'Regala Eternidad · Medición',plazo:'2026-12-18',tipo:'escribir',
-  q:'¿Quién nos pasa las cifras de donaciones?',
+  q:'¿De dónde sacamos las cifras de donaciones?',
   ctx:'Una meta del contrato es subir las donaciones un 30 % frente al promedio de agosto a octubre de 2026. Para medirlo necesitamos ese promedio y lo que se reciba durante la campaña.',
-  campos:[{id:'quien',l:'Persona que nos envía las cifras',tipo:'texto'},{id:'cada',l:'¿Cada cuánto? (por ejemplo: cada viernes, o solo al cierre)',tipo:'texto'}],
+  campos:[{id:'quien',l:'Quién las envía (persona o fuente)',tipo:'texto'},{id:'cada',l:'¿Cada cuánto? (por ejemplo: cada viernes, o solo al cierre)',tipo:'texto'}],
   uso:'Lo reportamos en el informe quincenal y en el de la Junta (sin cifras de personas).'},
  {id:'D06',tema:'Operación · Feriados',plazo:'2026-12-18',tipo:'elegir',
   q:'¿Cómo cubrimos los canales del 24 de diciembre al 1 de enero?',
   ctx:'En esos días hay estrenos de Navidad, comentarios y la campaña en curso.',
-  ops:[{t:'Todo queda programado antes; nadie de guardia'},{t:'Hay una persona de guardia',n:'Escribe quién abajo.'}],
+  ops:[{t:'Todo queda programado antes; nadie de guardia'},{t:'Hay una persona de guardia',n:'Anota quién abajo.'}],
   campos:[{id:'quien',l:'Persona de guardia (si la hay)',tipo:'texto'}],
   uso:'Dejamos programadas las publicaciones y avisamos a quien quede de guardia.'}
 ]},
@@ -208,15 +210,15 @@ var GRUPOS=[
   ops:[{t:'A · Teología para la vida diaria',rec:true,n:'«Ayudamos a cristianos hispanos a entender lo que creen y a vivirlo en casa y en la cultura, con enseñanza bíblica clara y conversaciones con pastores.» Banner: «Teología bíblica para entender tu fe, tu familia y tu tiempo». Le sirve a casi toda la audiencia actual.'},
        {t:'B · Discernir la verdad',n:'«Ayudamos a creyentes hispanos a pasar de la confusión entre tantas enseñanzas a una fe firme que distingue la verdad bíblica.» Banner: «Doctrina sana para tiempos confusos». Es la más distinta, pero deja en segundo plano el catálogo de familia.'},
        {t:'C · Familia con fundamento bíblico',n:'«Ayudamos a matrimonios y padres cristianos a edificar su familia sobre lo que enseña la Biblia.» Banner: «Tu familia, sobre la Roca». Aprovecha el catálogo, pero va contra el giro teológico y se cruza con Eternidad Mujeres.'}],
-  otra:true,otraL:'Escribe tu propia frase o los cambios que le harías',
+  otra:true,otraL:'Frase propia o cambios a una de las propuestas',
   uso:'Con la frase elegida reescribimos la descripción y el tráiler, y Ana diseña el banner nuevo.'},
  {id:'D08',tema:'Eternidad+ · Espectador ideal',plazo:'2026-12-21',tipo:'elegir',
-  q:'¿A quién le habla Eternidad+? Elige el espectador ideal.',
+  q:'¿A quién le habla Eternidad+? (espectador ideal)',
   ctx:'Es una persona concreta que representa a la audiencia: mujeres 52 % de las vistas, la mitad entre 35 y 54 años, de México, EE. UU. y Colombia, y el 64 % vuelve a ver el canal. Los temas propios de mujeres pasarán a Eternidad Mujeres.',
   ops:[{t:'Claudia, 43 años, Monterrey',rec:true,n:'Casada, dos hijos adolescentes, contadora. Lleva 15 años en la iglesia y quiere entender lo que cree para poder responder en casa.'},
        {t:'Ricardo, 38 años, Bogotá',n:'Casado, un hijo pequeño, ingeniero. Sirve en su iglesia y quiere distinguir la enseñanza sana y defender su fe.'},
        {t:'Laura y Jorge, 46 y 48 años, Santo Domingo',n:'Casados hace 20 años, con hijos adolescentes. Quieren un matrimonio firme y unos hijos que no se aparten de la fe.'}],
-  otra:true,otraL:'Describe a otra persona',
+  otra:true,otraL:'Otra persona (descríbela)',
   uso:'Con él armamos la ficha completa del espectador ideal, que guía los temas, los títulos y las miniaturas.'},
  {id:'D09',tema:'Eternidad+ · Voz',plazo:'2026-12-21',tipo:'elegir',
   q:'¿En qué voz habla el canal?',
@@ -226,7 +228,7 @@ var GRUPOS=[
  {id:'D10',tema:'Eternidad+ · Revisión teológica',plazo:'2026-12-21',tipo:'elegir',
   q:'¿Quién revisa la frase y los textos de identidad antes de publicarlos?',
   ctx:'Todo lo que toca doctrina pasa por el filtro de la cosmovisión de IBSJ.',
-  ops:[{t:'Andrés y Humberto Méndez'},{t:'Solo Andrés'},{t:'Otro pastor',n:'Escribe quién abajo.'}],
+  ops:[{t:'Andrés y Humberto Méndez'},{t:'Solo Andrés'},{t:'Otro pastor',n:'Anota quién abajo.'}],
   campos:[{id:'quien',l:'Nombre (si es otro pastor)',tipo:'texto'}],
   uso:'Le enviamos los textos a esa persona antes de cambiarlos en el canal.'}
 ]},
@@ -234,18 +236,18 @@ var GRUPOS=[
  {id:'D11',tema:'Music · Más que Música',plazo:'2026-12-18',tipo:'elegir',
   q:'¿Publicamos el concierto Más que Música (con Punto Joven) en Eternidad Music?',
   ctx:'Las 5 canciones de Rodrigo Rodríguez ya salieron y solo quedan 2 de Redención. Sin material nuevo no alcanzamos las 3 canciones por semana hasta el 31 de enero.',
-  ops:[{t:'Sí, canción por canción y completo'},{t:'Sí, pero solo el concierto completo'},{t:'No se publica',n:'Cuéntanos por qué en el comentario.'}],
+  ops:[{t:'Sí, canción por canción y completo'},{t:'Sí, pero solo el concierto completo'},{t:'No se publica',n:'Anota el motivo en las notas.'}],
   uso:'Freiman sube los videos y armamos la lista y el calendario de enero.'},
  {id:'D12',tema:'Music · Contenido de enero',plazo:'2026-12-21',tipo:'elegir-varias',
   q:'¿Qué material podemos usar en enero para videos largos que no sean de Navidad?',
   ctx:'Después del 25 de diciembre bajan las vistas de Navidad. Para seguir sumando horas necesitamos un video largo por semana (40 minutos o más), como conciertos completos y recopilaciones de adoración e himnos. Marca todo lo que se pueda usar.',
-  ops:[{t:'Recopilaciones de adoración e himnos con lo ya publicado'},{t:'Grabaciones de alabanza de los cultos de IBSJ'},{t:'Serie de Barcelona',n:'No completa: Shorts y el formato «La historia detrás del himno».'},{t:'Otros conciertos o grabaciones del archivo',n:'Escribe cuáles abajo.'}],
+  ops:[{t:'Recopilaciones de adoración e himnos con lo ya publicado'},{t:'Grabaciones de alabanza de los cultos de IBSJ'},{t:'Serie de Barcelona',n:'No completa: Shorts y el formato «La historia detrás del himno».'},{t:'Otros conciertos o grabaciones del archivo',n:'Anota cuáles abajo.'}],
   campos:[{id:'cuales',l:'¿Cuáles? (nombres de conciertos, fechas o dónde están)',tipo:'texto'}],
   uso:'Armamos el calendario de estrenos de enero y febrero.'},
  {id:'D13',tema:'Music · Derechos',plazo:'2027-01-08',tipo:'elegir',
   q:'¿Están claros los derechos de la música del archivo y de los conciertos?',
   ctx:'«Radio Eternidad 24/7» perdió la monetización por reclamaciones. Para monetizar Music sin riesgo necesitamos saber qué canciones se pueden usar.',
-  ops:[{t:'Sí, están claros',n:'Indica abajo dónde está la información.'},{t:'Hay que revisarlos canción por canción'},{t:'Lo consulto y te aviso'}],
+  ops:[{t:'Sí, están claros',n:'Anota abajo dónde está la información.'},{t:'Hay que revisarlos canción por canción'},{t:'Hay que consultarlo'}],
   campos:[{id:'quien',l:'¿Quién lleva el tema de los derechos?',tipo:'texto'}],
   uso:'Marcamos qué se puede monetizar y qué no antes de publicar.'},
  {id:'D14',tema:'Music · Concierto de febrero',plazo:'2027-01-15',tipo:'elegir',
@@ -258,13 +260,13 @@ var GRUPOS=[
  {id:'D15',tema:'Eternidad+ · Videos de doctrina',plazo:'2027-01-08',tipo:'elegir',
   q:'¿Quién presenta los videos nuevos de doctrina?',
   ctx:'Son videos cortos de enseñanza (por ejemplo, las series «Preguntas bíblicas en 5 minutos» y «Las 5 solas»). La doctrina es lo que más clics recibe en el canal (CTR de 6,6 %).',
-  ops:[{t:'Andrés'},{t:'Un pastor de IBSJ',n:'Escribe quién abajo.'},{t:'Rotan varios pastores'}],
+  ops:[{t:'Andrés'},{t:'Un pastor de IBSJ',n:'Anota quién abajo.'},{t:'Rotan varios pastores'}],
   campos:[{id:'quien',l:'Nombre o nombres',tipo:'texto'}],
   uso:'Planificamos la grabación de enero con esa persona.'},
  {id:'D16',tema:'Eternidad+ · Colaboración',plazo:'2027-01-08',tipo:'elegir',
   q:'¿Con quién hacemos la primera colaboración del canal (antes del 15 de enero)?',
   ctx:'Las colaboraciones con otros creadores traen audiencia nueva y son una de las preguntas de la evaluación del canal.',
-  ops:[{t:'Otro canal cristiano',n:'Escribe cuál abajo.'},{t:'Un artista de Eternidad Music'},{t:'Un pastor o maestro invitado'}],
+  ops:[{t:'Otro canal cristiano',n:'Anota cuál abajo.'},{t:'Un artista de Eternidad Music'},{t:'Un pastor o maestro invitado'}],
   campos:[{id:'quien',l:'Nombre del canal o de la persona',tipo:'texto'}],
   uso:'Contactamos y preparamos la colaboración en YouTube.'},
  {id:'D17',tema:'Eternidad+ · Miembros del canal',plazo:'2027-01-22',tipo:'elegir-varias',
@@ -282,7 +284,7 @@ var GRUPOS=[
  {id:'D19',tema:'Eternidad Mujeres · Lineamientos',plazo:'2027-01-15',tipo:'elegir',
   q:'¿Cuándo tendremos los lineamientos de los pastores para Eternidad Mujeres?',
   ctx:'Se pidieron en la presentación a los pastores. Sin ellos no se puede abrir el canal.',
-  ops:[{t:'Ya los tengo',n:'Envíalos a Diana.'},{t:'Los pido a los pastores',n:'Indica abajo la fecha probable.'},{t:'Todavía no se han tratado'}],
+  ops:[{t:'Ya los tenemos'},{t:'Se piden a los pastores',n:'Anota abajo la fecha probable.'},{t:'Todavía no se han tratado'}],
   campos:[{id:'fecha',l:'Fecha probable',tipo:'fecha'}],
   uso:'Con los lineamientos arrancamos el canal con su perfil, sus temas y su primer calendario.'},
  {id:'D20',tema:'Eternidad Mujeres · Alianza',plazo:'2027-01-15',tipo:'elegir',
@@ -299,7 +301,7 @@ var GRUPOS=[
  {id:'D22',tema:'Financiamiento',plazo:'2027-01-08',tipo:'elegir',
   q:'¿Podemos ofrecer a personas o empresas financiar un proyecto completo?',
   ctx:'Por ejemplo, una serie como la de Barcelona. Ya está en la campaña como opción; falta confirmar quién atiende a los interesados.',
-  ops:[{t:'Sí',n:'Escribe abajo el nombre y el correo del contacto.'},{t:'Sí, pero solo para algunos proyectos',n:'Cuéntanos cuáles en el comentario.'},{t:'Todavía no'}],
+  ops:[{t:'Sí',n:'Anota abajo el nombre y el correo del contacto.'},{t:'Sí, pero solo para algunos proyectos',n:'Anota cuáles en las notas.'},{t:'Todavía no'}],
   campos:[{id:'contacto',l:'Contacto (nombre y correo)',tipo:'texto'}],
   uso:'Preparamos una propuesta de una página para ofrecerlo.'}
 ]}
@@ -348,7 +350,7 @@ function tarjeta(it){
   if(it.ops){
     var multi=it.tipo==='elegir-varias';
     var box=el('div',{class:'opciones',role:multi?'group':'radiogroup','aria-label':it.q});
-    var lista=it.ops.slice();if(it.otra)lista.push({t:'Otra',n:'Escríbela abajo.',otra:true});
+    var lista=it.ops.slice();if(it.otra)lista.push({t:'Otra',n:'Anótala abajo.',otra:true});
     lista.forEach(function(o,i){
       var lab=el('label',{class:'op'});
       var inp=el('input',{type:multi?'checkbox':'radio',name:'op',value:o.t});
@@ -371,11 +373,12 @@ function tarjeta(it){
     inp.value=(r.campos&&r.campos[cp.id])||'';w.appendChild(inp);f.appendChild(w);
   });
   var cm=el('div',{class:'campo'});
-  cm.appendChild(el('label',{for:it.id+'-com'},'Comentario (opcional)'));
-  var t2=el('textarea',{id:it.id+'-com',name:'com',rows:'2',placeholder:'Cualquier aclaración, condición o duda'});t2.value=r.com||'';cm.appendChild(t2);f.appendChild(cm);
-  f.appendChild(el('p',{class:'uso'},'<b>Qué hacemos con tu respuesta:</b> '+esc(it.uso)));
+  cm.appendChild(el('label',{for:it.id+'-com'},'Notas (opcional)'));
+  var t2=el('textarea',{id:it.id+'-com',name:'com',rows:'2',placeholder:'Aclaraciones, condiciones o dudas'});t2.value=r.com||'';cm.appendChild(t2);f.appendChild(cm);
+  f.appendChild(el('p',{class:'uso'},'<b>Qué se hace con la decisión:</b> '+esc(it.uso)));
   var ac=el('div',{class:'acciones'});
-  var b=el('button',{class:'btn',type:'submit'},'Enviar a Diana');ac.appendChild(b);
+  var b=el('button',{class:'btn',type:'submit'},'Registrar');ac.appendChild(b);
+  var lA=el('label',{class:'andres'});var cA=el('input',{type:'checkbox',name:'andres'});if(r.andres)cA.checked=true;lA.appendChild(cA);lA.appendChild(document.createTextNode(' Consultar con Andrés'));ac.appendChild(lA);
   var m=el('span',{class:'msg',role:'status'});ac.appendChild(m);f.appendChild(ac);
   c.appendChild(f);
 
@@ -384,7 +387,7 @@ function tarjeta(it){
     f.querySelectorAll('input[name=op]:checked').forEach(function(i){x.ops.push(i.value)});
     if(f.otra)x.otra=f.otra.value.trim();
     (it.campos||[]).forEach(function(cp){x.campos[cp.id]=f['c-'+cp.id].value.trim()});
-    x.com=f.com.value.trim();return x;
+    x.com=f.com.value.trim();x.andres=f.andres.checked;return x;
   }
   f.addEventListener('change',function(e){
     if(e.target.name==='op'){
@@ -399,33 +402,33 @@ function tarjeta(it){
     x.enviada=prev.enviada;x.firma=prev.firma;est[it.id]=x;guardar();pintarEstado();
   }
   function pintarEstado(){
-    var x=est[it.id]||{},tiene=respondida(x),firma=JSON.stringify([x.ops,x.campos,x.otra,x.com]);
+    var x=est[it.id]||{},tiene=respondida(x),firma=JSON.stringify([x.ops,x.campos,x.otra,x.com,!!x.andres]);
     var env=x.enviada&&x.firma===firma;
     c.classList.toggle('enviada',!!env);
-    st.className='chip estado'+(env?' ok':tiene?' borrador':'');
-    st.textContent=env?'✓ Enviada '+x.enviada:tiene?(x.enviada?'Cambiada, sin enviar':'Sin enviar'):'Por responder';
-    b.textContent=x.enviada?'Enviar el cambio a Diana':'Enviar a Diana';
+    st.className='chip estado'+(env?' ok':tiene||x.andres?' borrador':'');
+    st.textContent=env?'✓ Resuelta '+x.enviada:tiene?(x.enviada?'Cambiada, sin registrar':'Sin registrar'):x.andres?'Consultar con Andrés':'Pendiente';
+    b.textContent=x.enviada?'Registrar el cambio':'Registrar';
     c.dataset.estado=env?'enviadas':'pendientes';
     contar();
   }
   c._enviar=function(silencioso){
     var x=leer();
-    if(!respondida(x)){if(!silencioso){m.className='msg err';m.textContent='Elige una opción o escribe tu respuesta antes de enviar.';}return Promise.resolve(false)}
+    if(!respondida(x)){if(!silencioso){m.className='msg err';m.textContent='Elige una opción o escribe la decisión antes de registrar.';}return Promise.resolve(false)}
     if(x.ops.indexOf('Otra')>-1&&!x.otra&&!silencioso){m.className='msg err';m.textContent='Escribe tu opción en el campo «Otra».';f.otra.focus();return Promise.resolve(false)}
-    b.disabled=true;m.className='msg';m.textContent='Enviando…';
-    var d={tipo_envio:'comentario_cliente',cliente:'Eternidad+',nombre:'Andrés Figueroa',categoria:'Decisión · '+it.tema,referencia:it.id+' · '+it.q,mensaje:texto(it,x),sitio_web:''};
+    b.disabled=true;m.className='msg';m.textContent='Registrando…';
+    var d={tipo_envio:'comentario_cliente',cliente:'Eternidad+',nombre:'Diana Cardona',categoria:'Pendiente resuelto · '+it.tema,referencia:it.id+' · '+it.q,mensaje:texto(it,x),sitio_web:''};
     return fetch(URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
       .then(function(r){return r.json()}).then(function(r){
         if(!r||r.ok!==true)throw 0;
         var ahora=new Date();x.enviada=ahora.getDate()+' '+MESES[ahora.getMonth()]+' '+('0'+ahora.getHours()).slice(-2)+':'+('0'+ahora.getMinutes()).slice(-2);
-        x.firma=JSON.stringify([x.ops,x.campos,x.otra,x.com]);est[it.id]=x;guardar();
-        b.disabled=false;m.className='msg ok';m.textContent='✓ Le llegó a Diana. ¡Gracias!';pintarEstado();return true;
+        x.firma=JSON.stringify([x.ops,x.campos,x.otra,x.com,!!x.andres]);est[it.id]=x;guardar();
+        b.disabled=false;m.className='msg ok';m.textContent='✓ Registrada en la hoja de seguimiento.';pintarEstado();return true;
       }).catch(function(){
         b.disabled=false;
-        if(silencioso){m.className='msg err';m.textContent='No se pudo enviar. Intenta de nuevo.';return false}
-        var txt='Mesa de decisiones · Eternidad+\n'+it.id+' · '+it.q+'\n\n'+texto(it,x);
+        if(silencioso){m.className='msg err';m.textContent='No se pudo registrar. Intenta de nuevo.';return false}
+        var txt='Pendientes Eternidad+\n'+it.id+' · '+it.q+'\n\n'+texto(it,x);
         try{navigator.clipboard.writeText(txt)}catch(e){}
-        m.className='msg err';m.innerHTML='No pudimos enviarlo desde aquí. Se abrirá tu correo con la respuesta lista para <b>dicardona.studio@gmail.com</b> (también quedó copiada).';
+        m.className='msg err';m.innerHTML='No se pudo registrar en la hoja. Se abrirá el correo con la decisión lista para <b>dicardona.studio@gmail.com</b> (también quedó copiada).';
         location.href='mailto:dicardona.studio@gmail.com?subject='+encodeURIComponent('Decisión '+it.id+' · '+it.tema)+'&body='+encodeURIComponent(txt);
         return false;
       });
@@ -438,9 +441,10 @@ function respondida(x){if(!x)return false;if(x.ops&&x.ops.length)return true;if(
 function texto(it,x){
   var l=['Pregunta: '+it.q];
   if(x.ops.length)l.push('Respuesta: '+x.ops.join(' + '));
-  if(x.otra)l.push('Su opción: '+x.otra);
+  if(x.otra)l.push('Otra: '+x.otra);
   (it.campos||[]).forEach(function(cp){if(x.campos[cp.id])l.push(cp.l+': '+(cp.tipo==='fecha'?fechaTxt(x.campos[cp.id]):x.campos[cp.id]))});
-  if(x.com)l.push('Comentario: '+x.com);
+  if(x.com)l.push('Notas: '+x.com);
+  if(x.andres)l.push('Consultar con Andrés: sí');
   l.push('Plazo: '+fechaTxt(it.plazo));
   return l.join('\n').slice(0,2990);
 }
@@ -452,7 +456,7 @@ function contar(){
     var n=0;g.items.forEach(function(it){var c=document.getElementById(it.id);if(c&&c.dataset.estado==='enviadas'){n++;env++}});
     var s=document.querySelector('[data-cuenta="'+g.id+'"]');if(s)s.textContent=n+'/'+g.items.length;
   });
-  document.getElementById('avanceTxt').innerHTML='<b>'+env+' de '+tot+'</b> enviadas'+(env===tot?' · ¡Todo listo, gracias!':'');
+  document.getElementById('avanceTxt').innerHTML='<b>'+env+' de '+tot+'</b> resueltas'+(env===tot?' · ¡Todo resuelto!':'');
   document.getElementById('avanceRiel').style.width=(tot?env/tot*100:0)+'%';
 }
 var filtro='todas';
@@ -469,11 +473,11 @@ document.querySelectorAll('.tarjeta').forEach(function(c){c._pintar()});
 document.getElementById('enviarTodas').addEventListener('click',function(){
   var b=this,m=document.getElementById('msgTodas');
   var lista=[].slice.call(document.querySelectorAll('.tarjeta')).filter(function(c){var x=est[c.dataset.id];return respondida(x)&&c.dataset.estado!=='enviadas'});
-  if(!lista.length){m.className='msg';m.textContent='No hay respuestas pendientes de envío.';return}
-  b.disabled=true;var ok=0,i=0;m.className='msg';m.textContent='Enviando 1 de '+lista.length+'…';
+  if(!lista.length){m.className='msg';m.textContent='No hay decisiones sin registrar.';return}
+  b.disabled=true;var ok=0,i=0;m.className='msg';m.textContent='Registrando 1 de '+lista.length+'…';
   (function sig(){
-    if(i>=lista.length){b.disabled=false;m.className='msg '+(ok===lista.length?'ok':'err');m.textContent=ok===lista.length?'✓ Se enviaron '+ok+' respuestas a Diana.':'Se enviaron '+ok+' de '+lista.length+'. Revisa las que dicen «Sin enviar» e inténtalo de nuevo.';return}
-    m.textContent='Enviando '+(i+1)+' de '+lista.length+'…';
+    if(i>=lista.length){b.disabled=false;m.className='msg '+(ok===lista.length?'ok':'err');m.textContent=ok===lista.length?'✓ Se registraron '+ok+' decisiones.':'Se registraron '+ok+' de '+lista.length+'. Revisa las que dicen «Sin registrar» e inténtalo de nuevo.';return}
+    m.textContent='Registrando '+(i+1)+' de '+lista.length+'…';
     lista[i++]._enviar(true).then(function(r){if(r)ok++;sig()});
   })();
 });
