@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>ADN de tu programa | Truth Frame Studio</title>
+<link rel="icon" href="/assets/iconos/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/iconos/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/iconos/apple-touch-icon.png">
+<style>
+@font-face{font-family:'Inter';src:url('/assets/fuentes/inter-latin.woff2') format('woff2');font-weight:400 800;font-display:swap}
+:root{--bg:#000;--s1:#0E0E0E;--s2:#161616;--s3:#1F1F1F;--txt:#EAE8E4;--fuerte:#fff;--sec:#B5B2AC;--linea:rgba(255,255,255,.13);--coral:#F24E55;--charcoal:#494949;--ok:#9FD8B4;--err:#FFB4AB}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+
+header.top{padding:40px 0 30px;border-bottom:1px solid var(--linea)}
+header.top img{height:34px;display:block;margin-bottom:28px}
+.antetitulo{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sec)}
+h1{font-size:clamp(1.7rem,5vw,2.4rem);font-weight:800;letter-spacing:-.025em;line-height:1.12;color:var(--fuerte);margin-top:6px}
+.intro{margin-top:18px;color:var(--sec);max-width:640px}
+.intro b{color:var(--txt);font-weight:600}
+.pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
+.paso{background:var(--s1);border:1px solid var(--linea);border-radius:12px;padding:12px 14px;font-size:.88rem;color:var(--sec)}
+.paso strong{display:block;color:var(--txt);font-size:.93rem;margin-bottom:2px}
+.paso span{color:var(--coral);font-weight:800;margin-right:6px}
+
+.barra{position:sticky;top:0;z-index:10;background:rgba(0,0,0,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linea)}
+.barra .wrap{padding-top:12px;padding-bottom:12px}
+.avance-txt{font-size:.85rem;color:var(--sec);margin-bottom:6px}
+.avance-txt b{color:var(--fuerte)}
+.riel{height:6px;background:var(--s3);border-radius:99px;overflow:hidden}
+.riel i{display:block;height:100%;width:0;background:var(--coral);border-radius:99px;transition:width .3s}
+
+section.bloque{background:var(--s1);border:1px solid var(--linea);border-radius:16px;padding:24px 22px;margin-top:20px}
+.bloque-cab{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.bloque-cab .n{color:var(--coral);font-weight:800;font-size:.95rem}
+.bloque h2{font-size:1.2rem;font-weight:800;color:var(--fuerte);letter-spacing:-.01em}
+.bloque>p.desc{color:var(--sec);font-size:.9rem;margin-bottom:6px}
+.campo{margin-top:18px}
+.campo label{display:block;font-weight:600;color:var(--fuerte);font-size:.98rem}
+.campo .ayuda{display:block;color:var(--sec);font-size:.86rem;font-weight:400;margin-top:2px}
+.campo input,.campo textarea{width:100%;margin-top:8px;background:var(--s2);border:1px solid var(--linea);border-radius:10px;padding:11px 13px;font-size:.98rem;line-height:1.5}
+.campo textarea{min-height:92px;resize:vertical}
+.campo input:focus,.campo textarea:focus{border-color:var(--sec);outline:none}
+.campo .opcional{color:var(--sec);font-weight:400;font-size:.82rem}
+.campo.error input,.campo.error textarea{border-color:var(--err)}
+.campo .err{display:none;color:var(--err);font-size:.85rem;margin-top:6px}
+.campo.error .err{display:block}
+.doble{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+
+.envio{margin:28px 0 20px;text-align:left}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--coral);color:#000;border:0;border-radius:99px;padding:14px 26px;font-weight:700;font-size:1rem;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}
+.nota{color:var(--sec);font-size:.86rem;margin-top:12px}
+.msg{margin-top:14px;font-size:.95rem}
+.msg.ok{color:var(--ok)}
+.msg.err{border:1px solid #B42318;color:var(--err);border-radius:10px;padding:12px 14px}
+.gracias{display:none;background:var(--s1);border:1px solid rgba(159,216,180,.35);border-radius:16px;padding:28px 24px;margin:36px 0}
+.gracias h2{color:var(--fuerte);font-size:1.4rem;font-weight:800}
+.gracias p{color:var(--sec);margin-top:8px}
+form.listo{display:none}
+form.listo~.gracias{display:block}
+
+footer{border-top:1px solid var(--linea);margin-top:40px;padding:24px 0 40px}
+footer .wrap{display:flex;align-items:center;gap:14px;color:var(--sec);font-size:.82rem}
+footer img{height:22px}
+@media (max-width:640px){.pasos{grid-template-columns:1fr}.doble{grid-template-columns:1fr}section.bloque{padding:20px 16px}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <img src="/assets/logos/Logo_TFS_white_2.svg" alt="Truth Frame Studio">
+  <p class="antetitulo">Programa nuevo · Primera etapa</p>
+  <h1>El ADN de tu programa</h1>
+  <p class="intro">Doce preguntas para encontrar las <b>bases</b> del programa: quién lo conduce, a quién le habla, qué promete y cómo se ve un episodio. Con tus respuestas armamos el esqueleto del programa y después vamos profundizando juntos.</p>
+  <div class="pasos">
+    <div class="paso"><strong><span>1</span>Responde corto</strong>Dos o tres frases bastan. Escribe como hablas.</div>
+    <div class="paso"><strong><span>2</span>Con ejemplos</strong>Una historia o una pregunta real vale más que una idea general.</div>
+    <div class="paso"><strong><span>3</span>A tu ritmo</strong>Lo que escribes se guarda en este navegador hasta que lo envíes.</div>
+  </div>
+</div></header>
+
+<div class="barra"><div class="wrap">
+  <p class="avance-txt"><b id="hechas">0</b> de <b id="total">12</b> preguntas respondidas</p>
+  <div class="riel"><i id="progreso"></i></div>
+</div></div>
+
+<main class="wrap">
+<form id="adn" novalidate>
+  <input type="text" name="sitio_web" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+
+  <section class="bloque">
+    <div class="bloque-cab"><h2>Datos del programa</h2></div>
+    <div class="doble">
+      <div class="campo" data-req><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="name"><p class="err">Escribe tu nombre.</p></div>
+      <div class="campo" data-req><label for="correo">Tu correo</label><input id="correo" name="correo" type="email" autocomplete="email"><p class="err">Escribe un correo válido.</p></div>
+      <div class="campo" data-req><label for="organizacion">Canal, ministerio u organización</label><input id="organizacion" name="organizacion"><p class="err">Escribe el canal u organización.</p></div>
+      <div class="campo"><label for="programa">Nombre del programa <span class="opcional">(aunque sea provisional)</span></label><input id="programa" name="programa"></div>
+    </div>
+  </section>
+
+  <section class="bloque">
+    <div class="bloque-cab"><span class="n">1</span><h2>Quién lo conduce</h2></div>
+    <div class="campo" data-p><label for="p1">¿Quién eres y por qué tú para este tema?</label><span class="ayuda">Tu experiencia, formación o historia que te conecta con él.</span><textarea id="p1" name="p1"></textarea></div>
+  </section>
+
+  <section class="bloque">
+    <div class="bloque-cab"><span class="n">2</span><h2>La idea</h2></div>
+    <div class="campo" data-p><label for="p2">Explica el programa en una sola frase.</label><span class="ayuda">Por ejemplo: «Este programa ayuda a ___ a ___ por medio de ___».</span><textarea id="p2" name="p2"></textarea></div>
+    <div class="campo" data-p><label for="p3">¿Qué necesidad o pregunta resuelve, y por qué ahora?</label><textarea id="p3" name="p3"></textarea></div>
+  </section>
+
+  <section class="bloque">
+    <div class="bloque-cab"><span class="n">3</span><h2>A quién le habla</h2></div>
+    <div class="campo" data-p><label for="p4">Describe a una sola persona que debería verlo.</label><span class="ayuda">Edad, cómo es su vida y qué le preocupa sobre este tema.</span><textarea id="p4" name="p4"></textarea></div>
+    <div class="campo" data-p><label for="p5">Escribe tres preguntas reales que esa persona se hace.</label><span class="ayuda">Con sus palabras, como te las han dicho.</span><textarea id="p5" name="p5"></textarea></div>
+  </section>
+
+  <section class="bloque">
+    <div class="bloque-cab"><span class="n">4</span><h2>El mensaje</h2></div>
+    <div class="campo" data-p><label for="p6">¿Cuál es la idea central que sostiene todo el programa?</label><span class="ayuda">Lo que no cambia de un episodio a otro.</span><textarea id="p6" name="p6"></textarea></div>
+    <div class="campo" data-p><label for="p7">Al terminar un episodio, ¿qué debe pensar, sentir o hacer quien lo vio?</label><textarea id="p7" name="p7"></textarea></div>
+  </section>
+
+  <section class="bloque">
+    <div class="bloque-cab"><span class="n">5</span><h2>Contenido y formato</h2></div>
+    <div class="campo" data-p><label for="p8">Escribe los títulos de los primeros cinco episodios.</label><span class="ayuda">Provisionales, uno por línea.</span><textarea id="p8" name="p8"></textarea></div>
+    <div class="campo" data-p><label for="p9">¿Cómo te imaginas un episodio?</label><span class="ayuda">Cuánto dura, si estás solo o con invitados, cómo empieza y cómo termina.</span><textarea id="p9" name="p9"></textarea></div>
+    <div class="campo" data-p><label for="p10">Tres palabras para el tono del programa.</label><span class="ayuda">Por ejemplo: cercano, profundo, directo.</span><input id="p10" name="p10"></div>
+    <div class="campo" data-p><label for="p11">Un programa o canal cuyo estilo te guste, y por qué.</label><span class="ayuda">No tiene que ser del mismo tema.</span><textarea id="p11" name="p11"></textarea></div>
+  </section>
+
+  <section class="bloque">
+    <div class="bloque-cab"><span class="n">6</span><h2>La meta</h2></div>
+    <div class="campo" data-p><label for="p12">En seis meses, ¿qué tendría que haber pasado para que digas «valió la pena»?</label><textarea id="p12" name="p12"></textarea></div>
+  </section>
+
+  <div class="envio">
+    <button class="btn" type="submit" id="enviar">Enviar mis respuestas</button>
+    <p class="nota">Puedes dejar preguntas en blanco y enviarlo igual. Las respuestas llegan solo al equipo de Truth Frame Studio.</p>
+    <p class="msg" id="msg" role="status"></p>
+  </div>
+</form>
+
+<div class="gracias" id="gracias" tabindex="-1">
+  <h2>¡Gracias! Recibimos tus respuestas.</h2>
+  <p>Con ellas preparamos el esqueleto del programa (frase, espectador ideal, formato y primeros temas) y te escribimos para revisarlo juntos.</p>
+</div>
+</main>
+
+<footer><div class="wrap"><img src="/assets/logos/Logo_TFS_white_2.svg" alt="Truth Frame Studio"><span>Truth Frame Studio · ADN de programa</span></div></footer>
+
+<script>
+(function(){
+var URL='https://script.google.com/macros/s/AKfycbwBpL72KSp-kJQ2RzB195u-CJj-PyX0X770gAQx58-zDRMmprck7TLBlNaJAY8jE8EyYA/exec';
+var CORREO='dicardona.studio@gmail.com';
+var CLAVE='tfs-adn-programa';
+var PREG={
+  p1:'Quién eres y por qué tú',p2:'El programa en una frase',p3:'Qué necesidad resuelve y por qué ahora',
+  p4:'La persona que debería verlo',p5:'Tres preguntas reales que se hace',p6:'Idea central',
+  p7:'Qué debe pensar, sentir o hacer al terminar',p8:'Primeros cinco episodios',p9:'Cómo es un episodio',
+  p10:'Tono en tres palabras',p11:'Un estilo de referencia',p12:'Meta a seis meses'
+};
+var f=document.getElementById('adn'),msg=document.getElementById('msg'),btn=document.getElementById('enviar');
+var campos=f.querySelectorAll('input[name],textarea[name]');
+
+// ?cliente=… preselecciona la organización
+try{var q=new URLSearchParams(location.search).get('cliente');if(q)f.organizacion.value=q}catch(e){}
+
+// Borrador en este navegador
+function guardar(){try{var d={};campos.forEach(function(c){if(c.name!=='sitio_web')d[c.name]=c.value});localStorage.setItem(CLAVE,JSON.stringify(d))}catch(e){}}
+try{var b=JSON.parse(localStorage.getItem(CLAVE)||'null');if(b)campos.forEach(function(c){if(b[c.name]&&!c.value)c.value=b[c.name]})}catch(e){}
+
+function contar(){
+  var n=0;Object.keys(PREG).forEach(function(k){if(f[k].value.trim())n++});
+  document.getElementById('hechas').textContent=n;
+  document.getElementById('progreso').style.width=(n/12*100)+'%';
+}
+f.addEventListener('input',function(e){guardar();contar();var c=e.target.closest('.campo');if(c)c.classList.remove('error')});
+contar();
+
+function validar(){
+  var bien=true,primero=null;
+  f.querySelectorAll('[data-req]').forEach(function(c){
+    var i=c.querySelector('input'),v=i.value.trim();
+    var ok=v&&(i.type!=='email'||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+    c.classList.toggle('error',!ok);if(!ok&&!primero)primero=i;bien=bien&&ok;
+  });
+  if(primero)primero.focus();
+  return bien;
+}
+function texto(){
+  var t='Programa: '+(f.programa.value.trim()||'(sin nombre)')+'\nOrganización: '+f.organizacion.value.trim()+
+        '\nResponde: '+f.nombre.value.trim()+' <'+f.correo.value.trim()+'>\n';
+  Object.keys(PREG).forEach(function(k,i){t+='\n'+(i+1)+'. '+PREG[k]+'\n'+(f[k].value.trim()||'—')+'\n'});
+  return t;
+}
+// La hoja guarda hasta ~3.000 caracteres por fila: si hace falta, se envía en partes
+function partes(t){
+  var max=2800,out=[],bloques=t.split(/\n(?=\d+\. )/),act='';
+  bloques.forEach(function(b){
+    while(b.length>max){if(act){out.push(act);act=''}out.push(b.slice(0,max));b=b.slice(max)}
+    if((act+'\n'+b).length>max){out.push(act);act=b}else act=act?act+'\n'+b:b;
+  });
+  if(act)out.push(act);return out;
+}
+function enviar(trozos,i,ref,cliente){
+  if(i>=trozos.length)return Promise.resolve();
+  var d={tipo_envio:'comentario_cliente',cliente:cliente,nombre:f.nombre.value.trim(),
+    categoria:'ADN de programa'+(trozos.length>1?' · parte '+(i+1)+' de '+trozos.length:''),
+    referencia:ref,mensaje:trozos[i],sitio_web:f.sitio_web.value};
+  return fetch(URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d)})
+    .then(function(r){return r.json()}).then(function(r){if(!r||r.ok!==true)throw 0;return enviar(trozos,i+1,ref,cliente)});
+}
+f.addEventListener('submit',function(e){
+  e.preventDefault();
+  if(!validar()){msg.className='msg err';msg.textContent='Revisa los datos del programa.';return}
+  var t=texto(),cliente=f.organizacion.value.trim(),ref=(f.programa.value.trim()||'Programa nuevo')+' · '+f.correo.value.trim();
+  btn.disabled=true;msg.className='msg';msg.textContent='Enviando…';
+  enviar(partes(t),0,ref,cliente).then(function(){
+    try{localStorage.removeItem(CLAVE)}catch(e){}
+    f.classList.add('listo');var g=document.getElementById('gracias');g.focus();window.scrollTo(0,0);
+  }).catch(function(){
+    btn.disabled=false;
+    try{navigator.clipboard.writeText(t)}catch(e){}
+    msg.className='msg err';
+    msg.innerHTML='No se pudo enviar. Tus respuestas siguen guardadas aquí. Se abrirá tu correo con todo listo para <b>'+CORREO+'</b> (también quedó copiado).';
+    location.href='mailto:'+CORREO+'?subject='+encodeURIComponent('ADN de programa · '+ref)+'&body='+encodeURIComponent(t);
+  });
+});
+})();
+</script>
+</body>
+</html>
