@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Reporte de avance · Eternidad+ | Truth Frame Studio</title>
+<meta name="description" content="Resultados generales del proyecto de diversificación de Eternidad+ 2026–2027.">
+<link rel="icon" href="/assets/iconos/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap">
+<style>
+:root{--bg:#F4F7FA;--card:#fff;--fg:#2B2D31;--muted:#60666E;--line:#DFE5EB;--ink:#494949;
+--brand:#4DB5F8;--brand2:#5DD3FA;--grad:linear-gradient(90deg,#4DB5F8,#5DD3FA);--brand-ink:#0B5C8E;
+--ok-bg:#E3F3FE;--ok-fg:#0B5C8E;--warn-bg:#FFF2DB;--warn-fg:#7A4B00;--bad-bg:#FDE4E4;--bad-fg:#9B1C1C;--idle-bg:#EEF0F2;--idle-fg:#5A6068;
+--fd:'Outfit','Inter',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;--r:14px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--fb);-webkit-font-smoothing:antialiased}
+a{color:var(--brand-ink)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.mast{background:var(--ink);color:#fff}
+.mast .bar{height:5px;background:var(--grad)}
+.mast .wrap{display:flex;align-items:center;gap:16px;padding-top:22px;padding-bottom:22px}
+.mast img{width:52px;height:52px;border-radius:50%;background:#fff;object-fit:contain}
+.mast h1{font:600 clamp(22px,3.4vw,30px)/1.15 var(--fd);margin:0}
+.mast p{margin:2px 0 0;color:#D6DCE2;font-size:14px}
+.upd{background:#fff;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+.upd .wrap{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:10px;padding-bottom:10px}
+.upd b{color:var(--fg);font-weight:600}
+main{padding:32px 20px 56px}
+section{margin-top:36px}
+h2{font:600 22px/1.2 var(--fd);margin:0 0 6px}
+.lead{color:var(--muted);margin:0 0 16px;font-size:15px}
+.msg{background:var(--card);border-radius:var(--r);padding:22px 24px;border-left:6px solid var(--brand);box-shadow:0 1px 2px rgba(0,0,0,.04);font-size:18px;line-height:1.5}
+.msg small{display:block;font-size:13px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.prog{display:flex;align-items:center;gap:14px;margin-top:14px;font-size:14px;color:var(--muted)}
+.prog .tr{flex:1;height:8px;background:#E3E8ED;border-radius:8px;overflow:hidden}
+.prog .tr i{display:block;height:100%;background:var(--grad)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.ch{background:var(--card);border-radius:var(--r);padding:20px 22px;border:1px solid var(--line)}
+.ch h3{font:600 19px var(--fd);margin:0 0 2px}
+.ch .src{font-size:12.5px;color:var(--muted);margin:0 0 14px}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.kp div b{display:block;font:600 26px/1.1 var(--fd);font-variant-numeric:tabular-nums}
+.kp div span{font-size:13px;color:var(--muted)}
+.kp .up{color:var(--brand-ink);font-size:13px;font-weight:600}
+.meter{margin-top:16px}
+.meter .row{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:5px;align-items:center}
+.meter .tr{height:10px;background:#E3E8ED;border-radius:10px;overflow:hidden}
+.meter .tr i{display:block;height:100%;background:var(--grad)}
+.meter p{font-size:12.5px;color:var(--muted);margin:5px 0 0}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.chip.ok{background:var(--ok-bg);color:var(--ok-fg)}.chip.warn{background:var(--warn-bg);color:var(--warn-fg)}
+.chip.bad{background:var(--bad-bg);color:var(--bad-fg)}.chip.idle{background:var(--idle-bg);color:var(--idle-fg)}
+.reach{background:var(--ink);color:#fff;border-radius:var(--r);padding:18px 22px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:baseline;margin-top:16px}
+.reach b{font:600 30px var(--fd)}.reach span{color:#D6DCE2;font-size:14px}
+.ctrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.ctr{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.ctr .cn{grid-column:1/-1;font-weight:600}.ctr>b{font:600 30px var(--fd)}
+.ctr .cm{font-size:13px;color:var(--muted);grid-column:1}.ctr .chip{grid-column:2;grid-row:2/4;align-self:center}
+.ctr p{grid-column:1/-1;font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.works{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.tw{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.tw b{display:block;font:600 28px/1.1 var(--fd);color:var(--brand-ink);font-variant-numeric:tabular-nums}
+.tw span{font-size:13.5px;color:var(--muted)}
+.pubdet{font-size:14px;color:var(--muted);margin:12px 0 0}
+.logros{display:grid;gap:16px}
+.logro{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px}
+.logro header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:6px}
+.logro .ln-n{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink)}
+.logro h3{font:600 19px var(--fd);margin:0}.logro .when{font-size:13.5px;color:var(--muted);margin-left:auto}
+.logro ul{list-style:none;margin:0;padding:0}
+.logro li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.logro li:first-child{border-top:0}.logro .lt{font-weight:500}.logro .ln{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--muted)}
+.wk{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px}
+.wk summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:16px 20px}
+.wk summary::-webkit-details-marker{display:none}
+.wk summary::before{content:'▸';color:var(--brand-ink);transition:transform .15s}
+.wk[open] summary::before{transform:rotate(90deg)}
+.wn{font:600 18px var(--fd)}.wr{color:var(--muted);font-size:14px}.wc{margin-left:auto;font-size:13px;color:var(--muted)}
+.pubs{margin:0 20px 6px;font-size:14px;background:var(--bg);border-radius:10px;padding:10px 14px}
+.log{list-style:none;margin:0;padding:4px 20px 14px}
+.log li{display:grid;grid-template-columns:58px auto 1fr;gap:4px 10px;padding:9px 0;border-top:1px solid var(--line);font-size:14.5px;align-items:start}
+.log li:first-child{border-top:0}.log .d{color:var(--muted);font-variant-numeric:tabular-nums}
+.tag{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.tag.ep{background:#E3F3FE;color:#0B5C8E}.tag.mu{background:#ECE8FB;color:#46338F}.tag.am{background:#EEF0F2;color:#4A5058}
+.log a{font-size:13px;white-space:nowrap}
+.next{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:8px 22px}
+.next li{padding:8px 0}
+.legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13.5px;color:var(--muted)}
+footer p{margin:4px 0}
+@media (max-width:560px){.log li{grid-template-columns:auto 1fr}.log .t{grid-column:1/-1}.wc{margin-left:0}.logro .when{margin-left:0}}
+@media print{body{background:#fff}.wk{break-inside:avoid}details.wk>*{display:block}}
+
+.hero{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.hero div{background:var(--ink);color:#fff;border-radius:12px;padding:16px 18px}
+.hero b{display:block;font:600 32px/1.1 var(--fd);font-variant-numeric:tabular-nums}
+.hero span{font-size:13.5px;color:#D6DCE2}
+.cmp{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;font-size:14.5px;margin-top:14px}
+.cmp th,.cmp td{text-align:left;padding:11px 14px;border-top:1px solid var(--line);vertical-align:top}
+.cmp thead th{background:#EEF3F7;font-weight:600;border-top:0;font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.cmp td.us{font-weight:600;color:var(--brand-ink);white-space:nowrap}
+.cmp td small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.why{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:6px 22px;margin-top:14px}
+.why li{padding:7px 0}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.ren{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px}
+.ren ul{margin:8px 0 0;padding-left:20px}.ren li{padding:5px 0}
+.feat{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:#EEF6FD;border-radius:12px;padding:14px 16px;margin-top:12px}
+.feat b{font:600 15px var(--fd)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px}
+.card h3{font:600 19px var(--fd);margin:0 0 2px}.card .src{font-size:12.5px;color:var(--muted);margin:0 0 10px}
+.card ul{margin:8px 0 0;padding-left:20px}.card li{padding:4px 0;font-size:15px}
+@media (max-width:560px){.cmp td.us{white-space:normal}}
+</style>
+</head>
+<body>
+<header class="mast"><div class="bar"></div><div class="wrap">
+<img src="../produccion/tablero/logo-eplus-claro.png" alt="Eternidad+">
+<div><h1>Reporte de avance del proyecto</h1>
+<p>Eternidad+ · Diversificación de canales 2026–2027 · Coordinación y estrategia: Diana Cardona, Truth Frame Studio</p></div>
+</div></header>
+<div class="upd"><div class="wrap">
+<span>Reporte quincenal del <b>viernes 18 de diciembre de 2026</b></span>
+<span>Datos de YouTube al <b>jueves 17 de diciembre</b></span>
+<span>Mes 1 de 9 · semana 4 de 39</span>
+</div></div>
+
+<main class="wrap">
+<div class="msg"><small>En una frase</small>Eternidad Music, abierto al público el 27 de noviembre, superó los 1.000 suscriptores en unas dos semanas —algo que a un canal nuevo le toma en promedio más de un año— y en su última semana sumó más de 4.000 horas vistas. Eternidad+ se mantiene estable, con un CTR de 5,3 %, por encima de la meta, y ya comenzó la renovación de su catálogo. Además, se lanzó la campaña de Navidad «Regala Eternidad» y el formulario para crear programas nuevos.
+<div class="prog"><span>23 nov 2026</span><div class="tr"><i style="width:9.5%"></i></div><span>22 ago 2027</span></div>
+</div>
+
+<section>
+<h2>El logro de la quincena: Eternidad Music</h2>
+<p class="lead">Un canal nuevo que en tres semanas ya cumple el requisito de suscriptores para monetizar.</p>
+<div class="hero">
+<div><b>1.743</b><span>suscriptores a los 21 días de abrir el canal (eran 107 el 4 dic)</span></div>
+<div><b>≈ 2 semanas</b><span>para pasar los 1.000 suscriptores (11 dic)</span></div>
+<div><b>4.104 h</b><span>vistas en una sola semana (11–17 dic)</span></div>
+<div><b>3.706 h</b><span>vistas en 4 días por la recopilación de Navidad de 1 hora</span></div>
+</div>
+
+<h3 style="font:600 18px var(--fd);margin:26px 0 0">¿Cuánto le toma a un canal nuevo?</h3>
+<table class="cmp">
+<thead><tr><th>Lo que dicen los estudios</th><th>Eternidad Music</th></tr></thead>
+<tbody>
+<tr><td>Entre los canales creados después de 2023 que llegaron a 1.000 suscriptores, la mitad tardó <b>unos 16 meses</b>. El 25 % más rápido, menos de 8,5 meses. Solo el <b>7,6 %</b> lo logró en menos de 3 meses.<small>vidIQ, 9.414 canales</small></td><td class="us">≈ 2 semanas</td></tr>
+<tr><td>De 32,9 millones de canales con menos de 1.000 suscriptores, solo el <b>1,5 %</b> llegó a 1.000 en un año.<small>vidIQ, septiembre de 2026</small></td><td class="us">Lo logró en su primer mes</td></tr>
+<tr><td>En canales nuevos de videos largos que sí llegaron a 1.000, la mitad tardó <b>73 días</b> y <b>32 videos</b>.<small>ViCut, 294 canales seguidos entre sep. y nov. de 2026 (sin canales de música)</small></td><td class="us">≈ 14 días</td></tr>
+<tr><td>Para monetizar con anuncios, YouTube pide hoy 1.000 suscriptores y <b>4.000 horas</b> en 12 meses. Desde el <b>1 de febrero de 2027</b>, los canales nuevos necesitarán <b>8.000 horas</b>. El primer nivel (membresías y Super Thanks) pide 500 suscriptores y 3.000 horas.<small>YouTube, anuncio del 10 ago 2026</small></td><td class="us">4.497 h vistas en 28 días<small>Horas válidas: ver «Cómo van los canales»</small></td></tr>
+</tbody></table>
+<p class="note">Los estudios cuentan solo los canales que sí llegaron a 1.000; la mayoría de los canales nunca llega.</p>
+
+<h3 style="font:600 18px var(--fd);margin:26px 0 0">Por qué se logró</h3>
+<ul class="why">
+<li><b>Un canal que nace con respaldo.</b> Eternidad+ (120 mil suscriptores) presenta a Eternidad Music en su página de inicio, en sus pantallas finales, en sus descripciones y en su Comunidad, y es colaborador de la recopilación de Navidad.</li>
+<li><b>El archivo, puesto a trabajar.</b> Los conciertos se publicaron canción por canción, con títulos, miniaturas y listas pensados para la búsqueda y las recomendaciones.</li>
+<li><b>Un video largo en el momento justo.</b> La recopilación de villancicos e himnos de 1 hora, estrenada el 14 dic, aporta el 82 % de las horas del canal. YouTube la recomienda en Inicio y en los videos sugeridos, que juntos traen más del 80 % de las horas del canal.</li>
+<li><b>Miniaturas que funcionan.</b> El CTR de los videos de Music pasó de 3,5 % (4 dic) a 5,7 %; la recopilación tiene 6,5 %.</li>
+</ul>
+</section>
+
+<section>
+<h2>Cómo van los canales</h2>
+<p class="lead">Cifras de YouTube Studio, últimos 28 días (20 nov – 17 dic).</p>
+<div class="grid2">
+<div class="ch"><h3>Eternidad Music</h3><p class="src">Canal nuevo, público desde el 27 nov 2026 · Studio, 28 días (20 nov – 17 dic)</p>
+<div class="kp">
+<div><b>1.743</b><span>suscriptores</span> <div class="up">desde 0</div></div>
+<div><b>82,5 K</b><span>vistas en 28 días</span></div>
+<div><b>4.497</b><span>horas vistas en 28 días</span></div>
+<div><b>4.104</b><span>horas vistas en los últimos 7 días</span></div>
+</div>
+<div class="meter"><div class="row"><span>Suscriptores para monetizar</span><span class="chip ok"><b aria-hidden="true">▲</b> En meta</span></div>
+<div class="tr"><i style="width:100%"></i></div><p>1.743 de 1.000: requisito cumplido (también el de 500 del primer nivel).</p></div>
+<div class="meter"><div class="row"><span>Horas válidas para monetizar</span><span class="chip warn"><b aria-hidden="true">●</b> Atención</span></div>
+<div class="tr"><i style="width:15.1%"></i></div><p>454 de 3.000 en el último corte oficial de YouTube (13 dic), anterior al estreno de la recopilación. YouTube tarda hasta una semana en validar las horas: las de la semana del 11 al 17 dic aún no se reflejan aquí.</p></div>
+</div>
+<div class="ch"><h3>Eternidad+</h3><p class="src">Canal principal · Studio, 28 días (20 nov – 17 dic)</p>
+<div class="kp">
+<div><b>120.892</b><span>suscriptores</span> <div class="up">+801 desde el inicio</div></div>
+<div><b>165,6 K</b><span>vistas en 28 días</span></div>
+<div><b>18,0 K</b><span>horas vistas en 28 días</span></div>
+<div><b>+374</b><span>suscriptores nuevos en 28 días</span></div>
+</div>
+<div class="meter"><p>Punto de partida del proyecto: 120.091 suscriptores (24 oct 2026). El canal se mantiene estable mientras se renueva su catálogo y sirve de puente hacia Eternidad Music.</p></div>
+</div>
+</div>
+<div class="reach"><b>248,1 K</b><span>vistas sumando los dos canales en los últimos 28 días</span></div>
+</section>
+
+<section>
+<h2>Clics (CTR)</h2>
+<p class="lead">De cada 100 personas a las que YouTube les muestra un video, cuántas entran. Es la cifra que mejoran las miniaturas y los títulos.</p>
+<div class="ctrs"><div class="ctr"><span class="cn">Eternidad+</span><b>5,3 %</b><span class="cm">Meta: 5,0 %</span><span class="chip ok"><b aria-hidden="true">▲</b> En meta</span><p>Videos · YouTube Studio, 28 días al 17 dic. Partida del proyecto: 4,4 %.</p></div><div class="ctr"><span class="cn">Eternidad Music</span><b>5,7 %</b><span class="cm">Referencia: 5,0 %</span><span class="chip ok"><b aria-hidden="true">▲</b> En meta</span><p>Canal nuevo · videos · YouTube Studio, 28 días al 17 dic. Al 4 dic era 3,5 %.</p></div></div>
+</section>
+
+<section>
+<h2>Comenzó la renovación del catálogo de Eternidad+</h2>
+<p class="lead">Videos con buenas vistas pero pocos clics reciben miniatura, título y descripción nuevos, y se prueban en YouTube con tres miniaturas a la vez.</p>
+<div class="ren">
+<div class="feat"><b>16 dic</b><div>Primer video renovado: <a href="https://youtu.be/A6yYr-eCeM8" target="_blank" rel="noopener">«Consejos prácticos para mostrar amor a tu esposo» ↗</a> (Hogar sobre la Roca, 5,9 millones de impresiones). Miniatura, título y descripción nuevos, y prueba de 3 miniaturas en curso. CTR de partida: 3,6 %. El resultado se mide a los 28 días.</div></div>
+<ul>
+<li><b>Estilo visual de Hogar sobre la Roca</b> aprobado: las mismas personas, reales y reconocibles, con la misma tipografía y los mismos colores en todas las portadas, para que el programa se reconozca de un vistazo.</li>
+<li><b>Primera lista temática en preparación: «Para esposas: cómo amar a tu esposo según la Biblia».</b> Los otros tres videos ya tienen revisada la transcripción y listos los capítulos, el título, la descripción y los textos de las miniaturas.</li>
+<li><b>Catálogo analizado:</b> los videos del canal ordenados por impresiones y clics, para elegir los que más ganan con una portada nueva.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<h2>Otros avances de la quincena</h2>
+<p class="lead">Una campaña nueva de Navidad y una herramienta para crear los próximos programas.</p>
+<div class="two">
+<div class="card"><h3>Campaña de Navidad «Regala Eternidad»</h3><p class="src">Eternidad+ y Eternidad Music · desde el 7 dic, cierra el 31 dic</p>
+<p style="margin:0;font-size:15px">La campaña «Fundadores» se había propuesto alrededor del concierto. Al reprogramarse el concierto para febrero, se aplazó y en su lugar se creó «Regala Eternidad», que invita a apoyar la enseñanza bíblica de Eternidad+ en 2027.</p>
+<ul>
+<li>Concepto, nombre y guía de la campaña para el equipo, con piezas, roles y fechas (7–8 dic).</li>
+<li>«Donar» como primer enlace en la cabecera de Eternidad+ (11 dic).</li>
+<li>Portadas de Eternidad+ y Eternidad Music con la campaña y publicación en Instagram con los montos de aporte (14 dic).</li>
+<li>Video de la campaña (33 s, con código QR hacia la página de donaciones) y correo para la base de datos.</li>
+<li>Cuadernillo «Cantos de Navidad» (14 páginas) como regalo para los donantes, enlazado a la recopilación de Navidad (15 dic).</li>
+<li>Comentario fijado con el enlace de donación en la recopilación de Navidad de Eternidad Music.</li>
+</ul></div>
+<div class="card"><h3>Formulario «El ADN de tu programa»</h3><p class="src">Para los programas nuevos · publicado el 15 dic</p>
+<p style="margin:0;font-size:15px">Un formulario web para que quien proponga o conduzca un programa nuevo defina sus bases antes de grabar. Con sus respuestas se arma la propuesta del programa: nombre, frase, espectador ideal, formato y primeros temas.</p>
+<ul>
+<li>Primera etapa en la web: 12 preguntas en 6 bloques. Las respuestas llegan directamente al equipo, con aviso por correo.</li>
+<li>Segunda etapa: cuestionario a fondo de 46 preguntas en 8 bloques, para cuando las bases estén claras.</li>
+<li>Primeras ideas registradas para trabajar con él: «La crisis de los 20» y un especial de Navidad de «Hombres de Verdad».</li>
+</ul></div>
+</div>
+</section>
+
+<section>
+<h2>Trabajo realizado</h2>
+<p class="lead">Lo entregado en los canales del 23 de noviembre al 13 de diciembre (semanas 1 a 3). La semana 4 se detalla abajo.</p>
+<div class="works"><div class="tw"><b>73</b><span>Publicado en los canales</span></div><div class="tw"><b>80</b><span>Videos optimizados</span></div><div class="tw"><b>40</b><span>Miniaturas diseñadas</span></div><div class="tw"><b>8</b><span>Listas creadas u organizadas</span></div><div class="tw"><b>5</b><span>Publicaciones de Comunidad</span></div><div class="tw"><b>17</b><span>Ajustes de canal</span></div><div class="tw"><b>1</b><span>Pruebas A/B</span></div><div class="tw"><b>6</b><span>Análisis de datos</span></div><div class="tw"><b>15</b><span>Planes, informes y guías</span></div></div>
+<p class="pubdet"><b>Publicaciones:</b> Eternidad Music, 48 videos, 11 Shorts · Eternidad+, 3 videos, 8 Shorts, 3 transmisiones en vivo.</p>
+</section>
+<section>
+<h2>Avance de los logros del contrato</h2>
+<p class="lead">Los cuatro logros medibles de la propuesta. Cada uno se confirma por escrito con cifras de YouTube Studio y de la página web.</p>
+<div class="legend"><span class="chip ok"><b aria-hidden="true">▲</b> En meta</span><span class="chip warn"><b aria-hidden="true">●</b> Atención</span><span class="chip bad"><b aria-hidden="true">▼</b> En riesgo</span><span class="chip idle"><b aria-hidden="true">○</b> Por iniciar</span></div>
+<div class="logros" style="margin-top:14px"><article class="logro"><header><span class="ln-n">Logro 1</span><h3>E+ Música y más clics</h3><span class="when">Mes 2 · enero 2027</span></header><ul><li><div class="lt">Canal Eternidad Music lanzado y publicando de forma continua</div><div class="ls"><span class="chip ok"><b aria-hidden="true">▲</b> En meta</span></div><p class="ln">Público desde el 27 nov 2026.</p></li><li><div class="lt">Concierto realizado y publicado en Eternidad Music</div><div class="ls"><span class="chip warn"><b aria-hidden="true">●</b> Atención</span></div><p class="ln">El concierto se reprogramó para el 19 feb 2027. Mientras tanto se publican los conciertos del archivo, canción por canción.</p></li><li><div class="lt">Miniaturas nuevas cada semana</div><div class="ls"><span class="chip warn"><b aria-hidden="true">●</b> Atención</span></div><p class="ln">Miniaturas nuevas cada semana en Eternidad Music, 3 para la recopilación de Navidad y 3 para el primer video renovado de Eternidad+ (16 dic).</p></li><li><div class="lt">CTR de 5,0 % o más en los videos nuevos de Eternidad+ (promedio de 60 días)</div><div class="ls"><span class="chip ok"><b aria-hidden="true">▲</b> En meta</span></div><p class="ln">5,3 % al 17 dic. Se confirma con el promedio de 60 días en enero.</p></li></ul></article><article class="logro"><header><span class="ln-n">Logro 2</span><h3>Audiencia propia</h3><span class="when">Mes 4 · marzo 2027</span></header><ul><li><div class="lt">Captación de correos, recurso descargable y catálogo reorganizado</div><div class="ls"><span class="chip idle"><b aria-hidden="true">○</b> Por iniciar</span></div><p class="ln">Etapa 2, desde el 23 ene 2027. La reorganización del catálogo ya empezó con las listas.</p></li></ul></article><article class="logro"><header><span class="ln-n">Logro 3</span><h3>E+ Mujeres y conferencia</h3><span class="when">Mes 6 · mayo 2027</span></header><ul><li><div class="lt">Conferencia realizada y canal E+ Mujeres lanzado</div><div class="ls"><span class="chip idle"><b aria-hidden="true">○</b> Por iniciar</span></div><p class="ln">Etapa 3. Se pidieron los lineamientos pastorales para el canal.</p></li></ul></article><article class="logro"><header><span class="ln-n">Logro 4</span><h3>Crecimiento e ingresos propios</h3><span class="when">Mes 8 · julio 2027</span></header><ul><li><div class="lt">6 suscriptores por cada mil vistas, canales monetizados y recaudación web +30 %</div><div class="ls"><span class="chip idle"><b aria-hidden="true">○</b> Por iniciar</span></div><p class="ln">Se mide al final del proyecto. Eternidad Music ya cumple el requisito de suscriptores para monetizar.</p></li></ul></article></div>
+</section>
+
+<section>
+<h2>Semana a semana</h2>
+<p class="lead">Qué se entregó cada semana del contrato (de lunes a domingo). Los enlaces llevan al canal o al video.</p>
+<details class="wk" open><summary><span class="wn">Semana 4</span><span class="wr">14 dic – 20 dic</span><span class="wc">10 entregas al 18 dic</span></summary><ul class="log"><li><span class="d">18 dic</span><span class="tag am">Ambos</span><span class="t">Reporte quincenal con cifras de YouTube Studio de los dos canales y comparación con estudios de crecimiento de canales nuevos</span></li><li><span class="d">17 dic</span><span class="tag ep">Eternidad+</span><span class="t">Lista temática «Para esposas»: 3 videos preparados para su renovación (transcripción, capítulos, título, descripción y textos de miniatura)</span></li><li><span class="d">16 dic</span><span class="tag ep">Eternidad+</span><span class="t">Primer video renovado del catálogo, con prueba de 3 miniaturas en YouTube <a href="https://youtu.be/A6yYr-eCeM8" target="_blank" rel="noopener">Video ↗</a></span></li><li><span class="d">16 dic</span><span class="tag am">Ambos</span><span class="t">Plan de publicaciones del 23 dic al 7 ene: videos de la campaña, dos recopilaciones nuevas para Eternidad Music y publicaciones programadas</span></li><li><span class="d">15 dic</span><span class="tag ep">Eternidad+</span><span class="t">Formulario web «El ADN de tu programa» (12 preguntas) y cuestionario a fondo (46 preguntas) para crear programas nuevos</span></li><li><span class="d">15 dic</span><span class="tag mu">Eternidad Music</span><span class="t">Capítulos activos en la recopilación de Navidad y cuadernillo «Cantos de Navidad» (14 páginas) para los donantes de la campaña <a href="https://youtu.be/Ga5-yi9-ORU" target="_blank" rel="noopener">Video ↗</a></span></li><li><span class="d">14 dic</span><span class="tag mu">Eternidad Music</span><span class="t">Estreno de «Música cristiana de Navidad en vivo | 1 hora de villancicos e himnos» (59:21, 14 canciones con capítulos), con prueba de 3 miniaturas, pantalla final y lista <a href="https://youtu.be/Ga5-yi9-ORU" target="_blank" rel="noopener">Video ↗</a></span></li><li><span class="d">14 dic</span><span class="tag am">Ambos</span><span class="t">Eternidad+ como colaborador de la recopilación: sección en su Inicio, tarjeta en «Sinfonía de Paz» y publicación de Comunidad <a href="https://www.youtube.com/@eternidadplus" target="_blank" rel="noopener">Inicio de Eternidad+ ↗</a></span></li><li><span class="d">14 dic</span><span class="tag mu">Eternidad Music</span><span class="t">Los 11 Shorts revisados: todos llevan a su canción completa; comentario fijado en «Gloria al Rey» <a href="https://www.youtube.com/@EternidadplusMusic/shorts" target="_blank" rel="noopener">Shorts ↗</a></span></li><li><span class="d">14 dic</span><span class="tag ep">Eternidad+</span><span class="t">Campaña «Regala Eternidad»: portadas de Eternidad+ y Eternidad Music, publicación en Instagram y correo para la base de datos <a href="https://www.youtube.com/@eternidadplus" target="_blank" rel="noopener">Canal ↗</a></span></li></ul></details><details class="wk"><summary><span class="wn">Semana 3</span><span class="wr">7 dic – 13 dic</span><span class="wc">15 entregas</span></summary><p class="pubs">Publicado esta semana — <b>Eternidad Music:</b> 11 videos, 1 Short · <b>Eternidad+:</b> 2 videos, 5 Shorts, 1 transmisión en vivo</p><ul class="log"><li><span class="d">11 dic</span><span class="tag ep">Eternidad+</span><span class="t">Descripción del canal, enlaces de la cabecera, valores de subida y sección de Inicio con Eternidad Music <a href="https://www.youtube.com/@eternidadplus" target="_blank" rel="noopener">Canal ↗</a></span></li><li><span class="d">11 dic</span><span class="tag ep">Eternidad+</span><span class="t">Tarjetas hacia Eternidad Music en 3 conciertos completos y enlace a Music en 8 videos de música <a href="https://www.youtube.com/@eternidadplus/videos" target="_blank" rel="noopener">Videos del canal ↗</a></span></li><li><span class="d">11 dic</span><span class="tag am">Ambos</span><span class="t">3 publicaciones de Comunidad: Music pasó los 1.000 suscriptores, primera publicación de Music y video de presentación <a href="https://www.youtube.com/@eternidadplus/posts" target="_blank" rel="noopener">Publicaciones ↗</a></span></li><li><span class="d">11 dic</span><span class="tag mu">Eternidad Music</span><span class="t">Descripción del canal con Alabemos al Rey y enlace a Eternidad+; lista del concierto acústico de Rodrigo Rodríguez <a href="https://www.youtube.com/@EternidadplusMusic" target="_blank" rel="noopener">Canal ↗</a></span></li><li><span class="d">11 dic</span><span class="tag mu">Eternidad Music</span><span class="t">Video de presentación: título, descripción, pantalla final, tráiler del canal, comentario fijado y comentarios abiertos <a href="https://youtu.be/5N90WLTngQs" target="_blank" rel="noopener">Video ↗</a></span></li><li><span class="d">11 dic</span><span class="tag mu">Eternidad Music</span><span class="t">3 miniaturas con artistas reales en prueba A/B del video de presentación <a href="https://youtu.be/5N90WLTngQs" target="_blank" rel="noopener">Video ↗</a></span></li><li><span class="d">11 dic</span><span class="tag ep">Eternidad+</span><span class="t">Video de presentación de Music como destacado para los suscriptores de Eternidad+ <a href="https://www.youtube.com/@eternidadplus" target="_blank" rel="noopener">Inicio de Eternidad+ ↗</a></span></li><li><span class="d">11 dic</span><span class="tag mu">Eternidad Music</span><span class="t">Short vertical del video de presentación, con «Video relacionado» hacia el video completo <a href="https://youtube.com/shorts/FcEKpVrfpHs" target="_blank" rel="noopener">Short ↗</a></span></li><li><span class="d">11 dic</span><span class="tag mu">Eternidad Music</span><span class="t">Plan de publicación hacia la monetización y recopilación de Navidad de 1 hora (14 canciones)</span></li><li><span class="d">10 dic</span><span class="tag ep">Eternidad+</span><span class="t">Reempaque reprogramado: 24 videos en 8 tandas hasta el 22 ene, CTR de partida de 3 videos y reglas de miniaturas (la primera prueba de miniaturas se descartó por calidad)</span></li><li><span class="d">9 dic</span><span class="tag mu">Eternidad Music</span><span class="t">Lanzamiento «Especial de Navidad: Alabemos al Rey»: 5 miniaturas, pantallas finales y comentarios en 5 videos y lista nueva en el Inicio <a href="https://www.youtube.com/@EternidadplusMusic/playlists" target="_blank" rel="noopener">Listas del canal ↗</a></span></li><li><span class="d">8 dic</span><span class="tag ep">Eternidad+</span><span class="t">Diagnóstico «¿Tu canal está listo para 2027?»: 54 preguntas respondidas con datos de Studio (puntaje de partida: 39 %)</span></li><li><span class="d">8 dic</span><span class="tag am">Ambos</span><span class="t">Planes de crecimiento: Eternidad+ (meta 80 %) y Eternidad Music (monetización), con Instagram</span></li><li><span class="d">7 dic</span><span class="tag mu">Eternidad Music</span><span class="t">Análisis de CTR de las miniaturas de los 4 conciertos, con los 13 videos de Jonathan &amp; Sarah Jerez en detalle</span></li><li><span class="d">7 dic</span><span class="tag ep">Eternidad+</span><span class="t">Guía de la campaña Regala Eternidad para el equipo (roles, piezas y fechas)</span></li></ul></details><details class="wk"><summary><span class="wn">Semana 2</span><span class="wr">30 nov – 6 dic</span><span class="wc">10 entregas</span></summary><p class="pubs">Publicado esta semana — <b>Eternidad Music:</b> 1 video, 10 Shorts · <b>Eternidad+:</b> 1 video, 1 Short, 1 transmisión en vivo</p><ul class="log"><li><span class="d">4 dic</span><span class="tag am">Ambos</span><span class="t">Reporte quincenal con cifras de Studio y propuesta de nuevo modelo de trabajo y reportes</span></li><li><span class="d">3 dic</span><span class="tag ep">Eternidad+</span><span class="t">Plan de reempaque: análisis del top 500, pilares y cola de videos</span></li><li><span class="d">3 dic</span><span class="tag ep">Eternidad+</span><span class="t">Presentación a los pastores de IBSJ (22 diapositivas)</span></li><li><span class="d">2 dic</span><span class="tag mu">Eternidad Music</span><span class="t">7 miniaturas nuevas <a href="https://www.youtube.com/@EternidadplusMusic/videos" target="_blank" rel="noopener">Videos del canal ↗</a></span></li><li><span class="d">2 dic</span><span class="tag ep">Eternidad+</span><span class="t">Puente hacia Eternidad Music: secciones de Inicio, pantallas finales en 8 videos y enlaces en las descripciones de 3 conciertos <a href="https://www.youtube.com/@eternidadplus" target="_blank" rel="noopener">Inicio de Eternidad+ ↗</a></span></li><li><span class="d">2 dic</span><span class="tag ep">Eternidad+</span><span class="t">2 publicaciones de Comunidad sobre los conciertos de Navidad <a href="https://www.youtube.com/@eternidadplus/posts" target="_blank" rel="noopener">Publicaciones ↗</a></span></li><li><span class="d">1 dic</span><span class="tag mu">Eternidad Music</span><span class="t">Optimización del canal: descripción y 18 palabras clave, enlaces del perfil, marca de agua, valores de subida y tráiler <a href="https://www.youtube.com/@EternidadplusMusic" target="_blank" rel="noopener">Canal ↗</a></span></li><li><span class="d">1 dic</span><span class="tag mu">Eternidad Music</span><span class="t">3 listas nuevas: Adoración en vivo (27 temas), Himnos cristianos en vivo (6) y Navidad en vivo <a href="https://www.youtube.com/@EternidadplusMusic/playlists" target="_blank" rel="noopener">Listas del canal ↗</a></span></li><li><span class="d">1 dic</span><span class="tag mu">Eternidad Music</span><span class="t">10 miniaturas de Sinfonía de Paz y 2 portadas de listas <a href="https://www.youtube.com/@EternidadplusMusic/videos" target="_blank" rel="noopener">Videos del canal ↗</a></span></li><li><span class="d">30 nov</span><span class="tag am">Ambos</span><span class="t">Plan de diciembre unificado (55 tareas) y guía de la reunión del equipo</span></li></ul></details><details class="wk"><summary><span class="wn">Semana 1</span><span class="wr">23 nov – 29 nov</span><span class="wc">8 entregas</span></summary><p class="pubs">Publicado esta semana — <b>Eternidad Music:</b> 36 videos · <b>Eternidad+:</b> 2 Shorts, 1 transmisión en vivo</p><ul class="log"><li><span class="d">29 nov</span><span class="tag mu">Eternidad Music</span><span class="t">13 miniaturas del concierto de Jonathan &amp; Sarah Jerez <a href="https://www.youtube.com/@EternidadplusMusic/videos" target="_blank" rel="noopener">Videos del canal ↗</a></span></li><li><span class="d">29 nov</span><span class="tag am">Ambos</span><span class="t">Secciones de Inicio en los dos canales y «Canales destacados» de Eternidad+ con Eternidad Music <a href="https://www.youtube.com/@eternidadplus" target="_blank" rel="noopener">Inicio de Eternidad+ ↗</a></span></li><li><span class="d">27 nov</span><span class="tag mu">Eternidad Music</span><span class="t">El canal pasa a público con 3 conciertos publicados canción por canción y su lista (Sinfonía de Paz) <a href="https://www.youtube.com/@EternidadplusMusic" target="_blank" rel="noopener">Canal ↗</a></span></li><li><span class="d">27 nov</span><span class="tag mu">Eternidad Music</span><span class="t">Pantallas finales en 25 videos <a href="https://www.youtube.com/@EternidadplusMusic/videos" target="_blank" rel="noopener">Videos del canal ↗</a></span></li><li><span class="d">27 nov</span><span class="tag am">Ambos</span><span class="t">Estrategia de Navidad (29 nov – 6 ene) con tareas por día</span></li><li><span class="d">26 nov</span><span class="tag am">Ambos</span><span class="t">Portal de seguimiento para la Junta</span></li><li><span class="d">26 nov</span><span class="tag mu">Eternidad Music</span><span class="t">Títulos, descripciones, ajustes y listas de 27 videos (Jonathan &amp; Sarah Jerez y Redención) <a href="https://www.youtube.com/@EternidadplusMusic/playlists" target="_blank" rel="noopener">Listas del canal ↗</a></span></li><li><span class="d">25 nov</span><span class="tag am">Ambos</span><span class="t">Tablero de seguimiento del equipo (Centro de Producción)</span></li></ul></details>
+</section>
+
+<section>
+<h2>Lo que viene</h2>
+<ul class="next"><li>Seguir renovando el catálogo de Eternidad+ por listas temáticas, empezando por «Para esposas», y medir el CTR de cada video a los 28 días.</li><li>Confirmar las horas válidas de Eternidad Music cuando YouTube actualice el dato.</li><li>Dos recopilaciones nuevas en Eternidad Music para fin de año y comienzo de 2027 (fin de año y adoración), para sostener las horas después de Navidad.</li><li>Campaña «Regala Eternidad»: cierra el 31 de diciembre; se reportará cómo se compara con lo recaudado de agosto a octubre.</li><li>Informe mensual a la Junta Directiva: 23 de diciembre.</li></ul>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p><b>Fuentes:</b> YouTube Studio de Eternidad+ y Eternidad Music (datos al 17 dic 2026) y el registro diario del trabajo del proyecto.</p>
+<p><b>Estudios de referencia:</b> <a href="https://vidiq.com/blog/post/how-to-get-your-first-1000-youtube-subscribers/" target="_blank" rel="noopener">vidIQ, tiempo hasta 1.000 suscriptores (9.414 canales)</a> · <a href="https://vidiq.com/research/youtube-uploads-1000-subscribers/" target="_blank" rel="noopener">vidIQ, 32,9 millones de canales (sep. 2026)</a> · <a href="https://vicut.io/blog/how-long-does-it-take-to-get-monetized-on-youtube" target="_blank" rel="noopener">ViCut, 294 canales nuevos (2026)</a> · <a href="https://blog.youtube/news-and-events/new-opportunities-to-earn-and-changes-to-the-youtube-partner-program/" target="_blank" rel="noopener">YouTube, cambios al Programa de Socios (10 ago 2026)</a></p>
+<p>Esta página muestra los resultados generales del proyecto. El seguimiento de tareas del equipo es interno.</p>
+<p>Se actualiza los lunes, miércoles y viernes. Las cifras de YouTube llegan con uno o dos días de retraso, así que cada actualización trae el último dato confirmado.</p>
+<p>Truth Frame Studio · <a href="https://truthframestudio.com">truthframestudio.com</a> · actualizado el 18/12/2026 (hora de República Dominicana)</p>
+</div></footer>
+</body>
+</html>
